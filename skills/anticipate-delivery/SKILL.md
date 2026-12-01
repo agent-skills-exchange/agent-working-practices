@@ -10,6 +10,12 @@ metadata:
 Use before project kickoff, scope agreement or a material workflow change. Do
 not make this a recurring checklist or ask the user to do the planning.
 
+Retain focus on the requested result: identify dependencies to deliver it, not
+to turn delivery planning into a tooling or infrastructure project. Return to
+the job after necessary dependency work; preserve required authority and safety
+gates. The optional working-patterns skill owns the broader Retaining focus
+guidance; this skill remains independently usable.
+
 ## Work backwards from finished
 
 1. Trace the outcome to the user's actual instruction. Define finished: tested
