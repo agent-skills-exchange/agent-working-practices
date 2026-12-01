@@ -40,7 +40,10 @@ provided here.
 The five guidance packages have no required external skill or executable
 dependencies. Their Markdown reference files are included. Related skills are
 optional navigation, not prerequisites. There are no runtime scripts to fetch
-from an author's laptop. `dependencies.json` declares this explicitly.
+from an author's laptop. Each skill's `dependencies.json` uses the existing
+Agent Skills Exchange dependency profile; its metadata points to that manifest.
+The root `dependencies.json` indexes the five declarations and records validation
+tooling. It is not a second installer or resolver.
 
 Repository validation uses Python 3.11 or newer and its standard library:
 

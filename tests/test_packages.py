@@ -41,6 +41,18 @@ class Packages(unittest.TestCase):
         path.write_text(path.read_text() + '\n/home/example/private-helper\n')
         self.assertTrue(any('private-source marker' in x for x in validator.validate(self.copy)))
 
+    def test_missing_dependency_manifest_is_denied(self):
+        (self.copy / 'skills/muda-jidoka/dependencies.json').unlink()
+        self.assertTrue(any('invalid dependency manifest' in x for x in validator.validate(self.copy)))
+
+    def test_undeclared_external_dependency_is_denied(self):
+        import json
+        path = self.copy / 'skills/muda-jidoka/dependencies.json'
+        data = json.loads(path.read_text())
+        data['skills'] = [{'id': 'unreviewed'}]
+        path.write_text(json.dumps(data))
+        self.assertTrue(any('reviewed immutable pins' in x for x in validator.validate(self.copy)))
+
     def test_each_package_is_portable(self):
         for name in validator.NAMES:
             target = Path(self.tmp.name) / 'independent' / name

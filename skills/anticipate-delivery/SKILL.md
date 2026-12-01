@@ -1,6 +1,8 @@
 ---
 name: anticipate-delivery
 description: Anticipate delivery dependencies and ordinary repairs before proposing project scope or requesting authority.
+metadata:
+  agent-skills-exchange-dependencies: dependencies.json
 ---
 
 # Anticipate the whole delivery

@@ -1,6 +1,8 @@
 ---
 name: muda-jidoka
 description: Diagnose abnormal waits, repeated launches or verification work that is delaying delivery.
+metadata:
+  agent-skills-exchange-dependencies: dependencies.json
 ---
 
 # Muda and jidoka

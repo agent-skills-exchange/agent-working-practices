@@ -44,13 +44,28 @@ def validate(root: Path) -> list[str]:
         if content.count('\n---\n') != 1:
             errors.append(f'{name}: invalid frontmatter boundary')
         item = deps.get('skills', {}).get(name, {})
-        if item != {'required_external': [], 'runtime_software': []}:
-            errors.append(f'{name}: dependency change needs a reviewed pinned declaration')
+        if item != {'manifest': f'skills/{name}/dependencies.json'}:
+            errors.append(f'{name}: missing collection manifest identity')
+        if '  agent-skills-exchange-dependencies: dependencies.json\n' not in content:
+            errors.append(f'{name}: missing dependency metadata')
+        try:
+            manifest = json.loads((package / 'dependencies.json').read_text())
+            if manifest.get('schema_version') != 1 or manifest.get('features') != ['guidance']:
+                errors.append(f'{name}: invalid dependency profile version/features')
+            for field in ('hosts', 'software', 'skills', 'network', 'credentials', 'lockfiles'):
+                if manifest.get(field) != []:
+                    errors.append(f'{name}: dependency change requires reviewed immutable pins: {field}')
+            if not manifest.get('platforms'):
+                errors.append(f'{name}: missing declared platforms')
+        except (OSError, ValueError):
+            errors.append(f'{name}: missing or invalid dependency manifest')
         for path in package.rglob('*'):
             if path.is_symlink():
                 errors.append(f'{name}: symlink is not a self-contained package: {path.name}')
                 continue
             if not path.is_file():
+                continue
+            if path.name == 'dependencies.json':
                 continue
             if path.suffix != '.md':
                 errors.append(f'{name}: undeclared non-guidance file: {path.name}')

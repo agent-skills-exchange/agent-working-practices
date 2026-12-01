@@ -1,6 +1,8 @@
 ---
 name: shoshin-known-unknowns
 description: Separate evidence, gaps and assumptions when uncertainty materially affects a decision.
+metadata:
+  agent-skills-exchange-dependencies: dependencies.json
 ---
 
 # Shoshin and known unknowns

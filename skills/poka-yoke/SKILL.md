@@ -1,6 +1,8 @@
 ---
 name: poka-yoke
 description: Prevent wrong next steps caused by ambiguous failures, lookalike controls or false-ready signals.
+metadata:
+  agent-skills-exchange-dependencies: dependencies.json
 ---
 
 # Poka-yoke

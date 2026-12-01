@@ -1,6 +1,8 @@
 ---
 name: action-risk-colour
 description: Distinguish action class from severity in short risk explanations and supported approval interfaces.
+metadata:
+  agent-skills-exchange-dependencies: dependencies.json
 ---
 
 # Action-risk colour
