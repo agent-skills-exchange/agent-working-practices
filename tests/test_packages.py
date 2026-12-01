@@ -2,6 +2,9 @@
 import importlib.util
 from pathlib import Path
 import shutil
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -52,6 +55,59 @@ class Packages(unittest.TestCase):
         data['skills'] = [{'id': 'unreviewed'}]
         path.write_text(json.dumps(data))
         self.assertTrue(any('reviewed immutable pins' in x for x in validator.validate(self.copy)))
+
+    def test_missing_karma_script_is_denied(self):
+        (self.copy / 'skills/karma-feedback/scripts/karma.py').unlink()
+        self.assertTrue(any('missing required first-party file' in x for x in validator.validate(self.copy)))
+
+    def test_private_ledger_is_not_a_package_file(self):
+        (self.copy / 'skills/karma-feedback/ledger.jsonl').write_text('{}\n')
+        self.assertTrue(any('undeclared non-guidance file' in x for x in validator.validate(self.copy)))
+
+    def test_windows_ledger_claim_is_denied(self):
+        import json
+        path = self.copy / 'skills/karma-feedback/dependencies.json'
+        manifest = json.loads(path.read_text())
+        manifest['platforms'][1]['os'] = 'windows'
+        path.write_text(json.dumps(manifest))
+        self.assertTrue(any('Linux only' in x for x in validator.validate(self.copy)))
+
+    def test_independent_karma_tests_use_only_synthetic_state(self):
+        target = Path(self.tmp.name) / 'standalone-karma'
+        shutil.copytree(ROOT / 'skills/karma-feedback', target)
+        untouched = Path(self.tmp.name) / 'must-not-touch' / 'ledger.jsonl'
+        result = subprocess.run(
+            [sys.executable, '-I', '-B', '-m', 'unittest', 'discover',
+             '-s', str(target / 'scripts'), '-p', 'test_*.py', '-q'],
+            cwd=self.tmp.name,
+            env={'PATH': os.defpath, 'HOME': self.tmp.name, 'TWP_KARMA_LEDGER': str(untouched)},
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertFalse(untouched.exists())
+
+    def test_standalone_karma_cli_round_trip(self):
+        target = Path(self.tmp.name) / 'standalone-cli'
+        shutil.copytree(ROOT / 'skills/karma-feedback', target)
+        ledger = Path(self.tmp.name) / 'synthetic-state' / 'ledger.jsonl'
+        env = {'PATH': os.defpath, 'HOME': self.tmp.name, 'TWP_KARMA_LEDGER': str(ledger)}
+
+        def run(*args):
+            result = subprocess.run(
+                [sys.executable, '-I', '-B', str(target / 'scripts/karma.py'), *args],
+                env=env, cwd=self.tmp.name, capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(0, result.returncode, result.stderr)
+            return result.stdout
+
+        self.assertIn('Recorded K+', run('add', 'positive', '--reason', 'synthetic clarity'))
+        self.assertIn('Recorded K-', run('add', 'negative', '--reason', 'synthetic friction'))
+        self.assertIn('K+ 1 | K- 1 (kept separate)', run('status'))
+        review = run('review')
+        self.assertIn('no net score', review)
+        self.assertIn('synthetic clarity', review)
+        self.assertIn('synthetic friction', review)
+        self.assertEqual(0o600, ledger.stat().st_mode & 0o777)
 
     def test_each_package_is_portable(self):
         for name in validator.NAMES:

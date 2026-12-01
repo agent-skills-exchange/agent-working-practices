@@ -2,6 +2,11 @@
   "format": "agent-working-practices-dependencies-v1",
   "status": "development-candidate",
   "skills": {
+    "toyota-way-practices": {"manifest": "skills/toyota-way-practices/dependencies.json"},
+    "working-patterns": {"manifest": "skills/working-patterns/dependencies.json"},
+    "respect-for-people": {"manifest": "skills/respect-for-people/dependencies.json"},
+    "kyosei": {"manifest": "skills/kyosei/dependencies.json"},
+    "karma-feedback": {"manifest": "skills/karma-feedback/dependencies.json"},
     "shoshin-known-unknowns": {"manifest": "skills/shoshin-known-unknowns/dependencies.json"},
     "muda-jidoka": {"manifest": "skills/muda-jidoka/dependencies.json"},
     "poka-yoke": {"manifest": "skills/poka-yoke/dependencies.json"},
@@ -9,7 +14,8 @@
     "action-risk-colour": {"manifest": "skills/action-risk-colour/dependencies.json"}
   },
   "development": {
+    "os": "linux",
     "python": {"minimum": "3.11", "dependencies": "standard-library-only"}
   },
-  "note": "Collection index, not an installer or lock format. Each referenced skill manifest uses the existing ASE dependency profile. There are no mandatory upstream skills in these packages."
+  "note": "Collection index, not an installer or lock format. Each referenced skill manifest uses the existing ASE dependency profile. No mandatory upstream skills; karma has an optional Linux/Python ledger feature declared separately from guidance."
 }

@@ -1,13 +1,18 @@
 # Agent working practices
 
-Five optional [Agent Skills](https://agentskills.io/specification) for planning
-work, examining uncertainty, removing repeated work, testing readiness and
-presenting risk. This is a development candidate, not an installed policy pack.
+Ten optional [Agent Skills](https://agentskills.io/specification) for planning,
+evidence, improvement, feedback and considerate shared work. This is development
+source, not an installed policy pack.
 
 Canonical source: [agent-skills-exchange/agent-working-practices](https://github.com/agent-skills-exchange/agent-working-practices).
 
 | Skill | Use when |
 | --- | --- |
+| [Toyota Way Practices](skills/toyota-way-practices/SKILL.md) | Select the relevant practice without loading the whole collection. |
+| [working-patterns](skills/working-patterns/SKILL.md) | Apply Kaizen/Hansei to an observed problem or requested reflection. |
+| [respect-for-people](skills/respect-for-people/SKILL.md) | Protect attention, dignity and existing work. |
+| [kyosei](skills/kyosei/SKILL.md) | Coordinate shared resources without disrupting others. |
+| [karma-feedback](skills/karma-feedback/SKILL.md) | Preserve explicit positive/negative user feedback without scoring people. |
 | [shoshin-known-unknowns](skills/shoshin-known-unknowns/SKILL.md) | Missing evidence affects a decision. |
 | [muda-jidoka](skills/muda-jidoka/SKILL.md) | An observed delay or repeated work obstructs delivery. |
 | [poka-yoke](skills/poka-yoke/SKILL.md) | Similar symptoms or false-ready signals cause wrong next steps. |
@@ -37,15 +42,19 @@ provided here.
 
 ## Dependencies and recovery
 
-The five guidance packages have no required external skill or executable
+All ten guidance features have no required external skill or executable
 dependencies. Their Markdown reference files are included. Related skills are
-optional navigation, not prerequisites. There are no runtime scripts to fetch
-from an author's laptop. Each skill's `dependencies.json` uses the existing
+optional navigation, not prerequisites. Karma feedback additionally includes an
+optional Linux/Python ledger helper, its tests and private-recovery instructions.
+No live feedback data is included or accessed by package tests. There are no
+runtime scripts to fetch from an author's laptop. Each skill's `dependencies.json` uses the existing
 Agent Skills Exchange dependency profile; its metadata points to that manifest.
-The root `dependencies.json` indexes the five declarations and records validation
+The root `dependencies.json` indexes the ten declarations and records validation
 tooling. It is not a second installer or resolver.
 
-Repository validation uses Python 3.11 or newer and its standard library:
+Repository validation uses Linux, Python 3.11 or newer and its standard library
+(including the bundled ledger tests). Guidance remains usable on other hosts;
+the ledger helper does not claim Windows support:
 
 ```sh
 python3 scripts/validate.py
@@ -55,6 +64,8 @@ python3 -m unittest discover -s tests -v
 These commands do not call a model, access the network, inspect accounts or
 modify installed skills. They check packaging/link and regression invariants;
 they do not prove host enforcement or safe real-world operations.
+See [development review and known limits](docs/REVIEW.md) for static-scan triage
+and the distinction between source publication, private recovery and live cutover.
 
 All required first-party guidance, scripts, schemas, templates and assets for a
 released package must be committed and pushed. If new dependencies are added,

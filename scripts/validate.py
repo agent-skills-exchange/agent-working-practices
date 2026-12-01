@@ -9,7 +9,10 @@ import sys
 NAMES = frozenset({
     'shoshin-known-unknowns', 'muda-jidoka', 'poka-yoke',
     'anticipate-delivery', 'action-risk-colour',
+    'toyota-way-practices', 'working-patterns', 'respect-for-people',
+    'kyosei', 'karma-feedback',
 })
+KARMA_SCRIPTS = frozenset({'scripts/karma.py', 'scripts/test_karma.py'})
 LINK = re.compile(r'\[[^\]]*\]\(([^\s)]+)\)')
 PRIVATE = re.compile(r'/(?:home|Users)/[^/\s]+/|/data_drive/|BWS_ACCESS_TOKEN|TELEGRAM_BOT_TOKEN')
 
@@ -26,7 +29,7 @@ def validate(root: Path) -> list[str]:
     except (OSError, ValueError):
         return errors + ['missing or invalid dependencies.json']
     if set(deps.get('skills', {})) != NAMES:
-        errors.append('dependency declaration must cover exactly the five skills')
+        errors.append('dependency declaration must cover exactly the ten skills')
     skills = root / 'skills'
     if not skills.is_dir():
         return errors + ['missing skills directory']
@@ -50,11 +53,32 @@ def validate(root: Path) -> list[str]:
             errors.append(f'{name}: missing dependency metadata')
         try:
             manifest = json.loads((package / 'dependencies.json').read_text())
-            if manifest.get('schema_version') != 1 or manifest.get('features') != ['guidance']:
+            expected_features = ['guidance', 'ledger'] if name == 'karma-feedback' else ['guidance']
+            if manifest.get('schema_version') != 1 or manifest.get('features') != expected_features:
                 errors.append(f'{name}: invalid dependency profile version/features')
-            for field in ('hosts', 'software', 'skills', 'network', 'credentials', 'lockfiles'):
+            for field in ('hosts', 'skills', 'network', 'credentials', 'lockfiles'):
                 if manifest.get(field) != []:
                     errors.append(f'{name}: dependency change requires reviewed immutable pins: {field}')
+            if name == 'karma-feedback':
+                expected_software = [{
+                    'id': 'python3', 'kind': 'runtime',
+                    'version': {'scheme': 'pep440', 'constraint': '>=3.11'},
+                    'required': True, 'applies_to': ['ledger'], 'platforms': ['linux-ledger'],
+                    'installation': {'method': 'preinstalled', 'package': 'python3',
+                                     'source': 'https://www.python.org/', 'instructions': 'setup.md'},
+                }]
+                if manifest.get('software') != expected_software:
+                    errors.append(f'{name}: ledger runtime needs reviewed Linux/Python declaration')
+                ledger_platforms = [x for x in manifest.get('platforms', []) if x.get('id') == 'linux-ledger']
+                if len(ledger_platforms) != 1 or ledger_platforms[0].get('os') != 'linux' or ledger_platforms[0].get('applies_to') != ['ledger']:
+                    errors.append(f'{name}: ledger platform must be Linux only')
+                for script in KARMA_SCRIPTS:
+                    if not (package / script).is_file() or (package / script).is_symlink():
+                        errors.append(f'{name}: missing required first-party file: {script}')
+                if not (package / 'setup.md').is_file():
+                    errors.append(f'{name}: missing private-recovery/setup instructions')
+            elif manifest.get('software') != []:
+                errors.append(f'{name}: dependency change requires reviewed immutable pins: software')
             if not manifest.get('platforms'):
                 errors.append(f'{name}: missing declared platforms')
         except (OSError, ValueError):
@@ -66,6 +90,8 @@ def validate(root: Path) -> list[str]:
             if not path.is_file():
                 continue
             if path.name == 'dependencies.json':
+                continue
+            if name == 'karma-feedback' and path.relative_to(package).as_posix() in KARMA_SCRIPTS:
                 continue
             if path.suffix != '.md':
                 errors.append(f'{name}: undeclared non-guidance file: {path.name}')
