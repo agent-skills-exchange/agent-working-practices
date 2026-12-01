@@ -1,0 +1,75 @@
+# Agent working practices
+
+Five optional [Agent Skills](https://agentskills.io/specification) for planning
+work, examining uncertainty, removing repeated work, testing readiness and
+presenting risk. This is a development candidate, not an installed policy pack.
+
+Canonical source: [agent-skills-exchange/agent-working-practices](https://github.com/agent-skills-exchange/agent-working-practices).
+
+| Skill | Use when |
+| --- | --- |
+| [shoshin-known-unknowns](skills/shoshin-known-unknowns/SKILL.md) | Missing evidence affects a decision. |
+| [muda-jidoka](skills/muda-jidoka/SKILL.md) | An observed delay or repeated work obstructs delivery. |
+| [poka-yoke](skills/poka-yoke/SKILL.md) | Similar symptoms or false-ready signals cause wrong next steps. |
+| [anticipate-delivery](skills/anticipate-delivery/SKILL.md) | Preparing complete project scope and delivery prerequisites. |
+| [action-risk-colour](skills/action-risk-colour/SKILL.md) | Explaining the type and severity of a consequential action. |
+
+One repository is the canonical source for this collection. Each skill has its
+own directory and local references; it can be installed separately. Reading one
+does not require loading its siblings. None grants authority, configures tools,
+changes host policy or starts background work. Host security, privacy, approval,
+review and release controls continue to govern execution.
+
+## Install a reviewed revision
+
+Select an accepted **full commit ID**, verify the source and package integrity,
+then install the required `skills/<name>` directory **with all its contents**
+using your host's supported skill installer or alias mechanism. Do not follow a
+moving branch automatically. Record repository URL, full commit, selected path
+and package digest in the host's install record. A local checkout/cache is an
+installation, not another maintained implementation.
+
+Do not install this candidate over an existing skill of the same name. Validate
+the replacement, update callers and aliases in one controlled cutover, and
+retire the previous maintained implementation. Preserve private recovery/history
+and site policy separately. No automatic installer or privileged integration is
+provided here.
+
+## Dependencies and recovery
+
+The five guidance packages have no required external skill or executable
+dependencies. Their Markdown reference files are included. Related skills are
+optional navigation, not prerequisites. There are no runtime scripts to fetch
+from an author's laptop. `dependencies.json` declares this explicitly.
+
+Repository validation uses Python 3.11 or newer and its standard library:
+
+```sh
+python3 scripts/validate.py
+python3 -m unittest discover -s tests -v
+```
+
+These commands do not call a model, access the network, inspect accounts or
+modify installed skills. They check packaging/link and regression invariants;
+they do not prove host enforcement or safe real-world operations.
+
+All required first-party guidance, scripts, schemas, templates and assets for a
+released package must be committed and pushed. If new dependencies are added,
+declare their complete closure, exact reviewed upstream commit/subpath, content
+digest, licence and retrieval instructions. Reference upstream skills rather
+than vendoring their maintained source. Do not silently use branch tips or a
+private local fallback. A pin that cannot be retrieved is a recovery gap.
+
+Test a fresh checkout with only declared prerequisites and no author-specific
+paths or caches. Private credentials/configuration, if an integration needs
+them, remain in separately backed-up private custody; commit safe schemas and
+setup/recovery instructions, not secret values. Never call a laptop-only commit
+or local candidate a backup. Verify remote publication and recovery separately.
+
+## Licence and contributions
+
+Original contributions are GPL-3.0-or-later; see [LICENSE](LICENSE). Retain
+third-party notices and do not assume this licence applies to upstream work.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the release checks.
+
+Assisted-by: Briar.

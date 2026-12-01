@@ -1,0 +1,68 @@
+---
+name: anticipate-delivery
+description: Anticipate delivery dependencies and ordinary repairs before proposing project scope or requesting authority.
+---
+
+# Anticipate the whole delivery
+
+Use before project kickoff, scope agreement or a material workflow change. Do
+not make this a recurring checklist or ask the user to do the planning.
+
+## Work backwards from finished
+
+1. Trace the outcome to the user's actual instruction. Define finished: tested
+   source, required review/CI, publication, deployment or merge only as requested.
+   A prepared candidate or working dependency is not delivery.
+2. Identify necessary repositories, workspaces, actual executors, fixtures,
+   dependencies, credential consumers, reviewers and publishers. Reuse relevant
+   evidence; do not inventory unrelated resources. Before publication inspect
+   the complete outgoing history/diff, not just staged files.
+3. Inspect a named working sibling setup before inventing infrastructure. Check
+   actual service capabilities and the trusted completion route. Reusable code
+   does not transfer credentials, project admission or authority.
+4. Anticipate normal corrections: failed startup, credential expiry, missing
+   identifiers and parser/tool incompatibility. Include diagnosis, repairs and
+   validation where appropriate. New identities, hosts, privileges or security
+   changes are not ordinary repairs merely because they would unblock work.
+5. Separate necessary supported work, optional/different work and exclusions.
+   Prediction is not permission. Do not request speculative blanket authority
+   or assume destructive cleanup, external sends or production publication.
+6. Compare the workflow with the host's original live authorization. Present
+   known missing rights together, including necessary exclusions. Do not call
+   an agent-selected omission the user's preference.
+
+## One complete scope, not repeated permission requests
+
+Cover known implementation, ordinary repairs, review corrections, verification
+and requested delivery in one realistically time-bound project agreement. Bind
+the actual resources, operation classes, executing subjects and locations using
+the host's supported authority mechanism. Unknown future workers do not inherit
+authority merely by joining a project.
+
+Verify current coverage at execution. Covered work needs no duplicate permission
+prompt. Expiry/revocation, a new subject/resource/privilege or an uncovered
+high-impact operation remains a real boundary. Never amend issued grants,
+silently renew them, combine them to expand rights or bypass runtime gates.
+Final publication/review still binds the actual candidate and applicable checks.
+
+Include requested recoverable retirement of obsolete work only when its scope
+and ownership are clear. Preserve primary/shared work and unrelated changes.
+Do not perform destructive cleanup simply because delivery is complete.
+
+## Make the decision brief useful
+
+State what, who/where, material change, expiry, exclusions and specific risks.
+Keep exact bindings inspectable. Ask only unresolved choices that could change
+the outcome, not whether to repeat an already-authorised step. A dialog answer,
+account name or colour is not cryptographic authority proof.
+
+Learn from concrete omissions by correcting the existing workflow owner under
+its required approval. Do not create a new ledger, routine audit or reflection
+job. Do not claim reduced time, prompts or cost without observed evidence.
+
+Regression examples: publication omitted from an installation-only scope;
+credential custody discovered late; a covered runner needing ordinary recovery;
+a genuinely new privileged executor that must still be denied until admitted.
+
+This skill plans coverage. It issues no grant, changes no permissions and waives
+no host security, privacy, signing, independent review or release requirement.

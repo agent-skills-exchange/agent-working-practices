@@ -1,0 +1,15 @@
+{
+  "format": "agent-working-practices-dependencies-v1",
+  "status": "development-candidate",
+  "skills": {
+    "shoshin-known-unknowns": {"required_external": [], "runtime_software": []},
+    "muda-jidoka": {"required_external": [], "runtime_software": []},
+    "poka-yoke": {"required_external": [], "runtime_software": []},
+    "anticipate-delivery": {"required_external": [], "runtime_software": []},
+    "action-risk-colour": {"required_external": [], "runtime_software": []}
+  },
+  "development": {
+    "python": {"minimum": "3.11", "dependencies": "standard-library-only"}
+  },
+  "note": "Local declaration for this collection, not an ASE installer schema or lock. There are no mandatory upstream skills in these five packages. Future external dependencies require reviewed immutable source and integrity records."
+}
