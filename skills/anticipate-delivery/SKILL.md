@@ -1,6 +1,6 @@
 ---
 name: anticipate-delivery
-description: Anticipate delivery dependencies and ordinary repairs before proposing project scope or requesting authority.
+description: Anticipate delivery dependencies, efficient CI builds and ordinary repairs before proposing scope or requesting authority.
 metadata:
   agent-skills-exchange-dependencies: dependencies.json
 ---
@@ -15,6 +15,37 @@ to turn delivery planning into a tooling or infrastructure project. Return to
 the job after necessary dependency work; preserve required authority and safety
 gates. The optional working-patterns skill owns the broader Retaining focus
 guidance; this skill remains independently usable.
+
+## P0: CI build efficiency
+
+Optimise CI for actual elapsed time, not merely a green result. Build caching
+of reusable toolchains and dependency downloads into every new CI workflow;
+do not repeatedly install or download unchanged setup by default. Include this
+in the delivery design, not as optional polish after slow builds are reported.
+
+On self-hosted runners, use persistent runner-local cache storage rather than
+downloading remote cache archives on each run. Provision the required storage
+and job access within the approved runner scope. Do not silently substitute a
+remote cache when local reuse needs an unresolved resource or security decision.
+Hosted runners may use their supported managed cache mechanism.
+
+Design version/toolchain/lockfile keys, verification, permissions, trusted cache
+publishers, invalidation and cold-cache recovery upfront. Keep credentials and
+private runtime data out; do not share unverified mutable executable toolchains
+or build outputs across trust boundaries. A local mount alone does not establish
+isolation. A cold miss may fetch pinned upstream inputs into approved storage;
+that is different from repeatedly downloading a cache archive.
+
+Use the necessary real builds to identify queue, setup, download, extraction,
+compilation and test costs. Compare like-for-like cold and warm outcomes before
+claiming a speedup: a cache hit or larger cache can still make CI slower. Cache
+useful inputs, not everything indiscriminately. If nothing is reusable, document
+that concrete exception rather than inventing a cache or skipping the design.
+
+Preserve required tests, review, genuine current-source CI, checksum/lockfile
+validation, privacy, runner capacity and security controls. Do not gain speed by
+skipping gates, extending timeouts or changing executors without approval. Use
+existing timings and records; this P0 starts no recurring audit or benchmark.
 
 ## Work backwards from finished
 
