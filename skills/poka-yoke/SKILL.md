@@ -64,6 +64,22 @@ and recover from interruption. A new handshake alone does not prove that lifecyc
 
 ## Controlled evidence
 
+Protect the project's explicitly agreed **Non-negotiables** with meaningful
+regression tests wherever they can be automated, and the relevant integration
+or hardware evidence where the project's acceptance requires it. Use the same
+project-owned requirements record; do not invent a second list or universal
+hardware gate. State any requirement that is not yet covered by a test.
+
+Keep an identifiable baseline independent of the changed implementation.
+For example, protocol compatibility tests must check all supported formats
+against independent baseline fixtures: identifiers, lengths, payload packing,
+field meanings and optional-field presence. Plausible
+decoded values or tests that merely mirror the new implementation are not
+compatibility proof. Retain the guards in future applicable releases; change
+their expectations only for an explicitly approved requirement change,
+with the old baseline and decision retained. Tests are evidence within their
+scope, not proof of runtime enforcement or physical acceptance.
+
 1. Define the question, controlled input, observable result, failure criterion
    and finite duration. Successful command exit alone is insufficient.
 2. Use isolated fixtures where useful, then the smallest relevant integration.
