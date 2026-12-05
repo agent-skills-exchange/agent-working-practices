@@ -11,7 +11,9 @@
     "muda-jidoka": {"manifest": "skills/muda-jidoka/dependencies.json"},
     "poka-yoke": {"manifest": "skills/poka-yoke/dependencies.json"},
     "anticipate-delivery": {"manifest": "skills/anticipate-delivery/dependencies.json"},
-    "action-risk-colour": {"manifest": "skills/action-risk-colour/dependencies.json"}
+    "action-risk-colour": {"manifest": "skills/action-risk-colour/dependencies.json"},
+    "project-management": {"manifest": "skills/project-management/dependencies.json"},
+    "ask-multiple-choice": {"manifest": "skills/ask-multiple-choice/dependencies.json"}
   },
   "development": {
     "os": "linux",

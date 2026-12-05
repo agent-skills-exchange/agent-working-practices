@@ -24,6 +24,34 @@ class Packages(unittest.TestCase):
     def test_clean_checkout(self):
         self.assertEqual([], validator.validate(self.copy))
 
+    def test_planning_required_reference_is_denied_when_missing(self):
+        (self.copy / 'skills/project-management/references/requirements-and-scope.md').unlink()
+        self.assertTrue(validator.validate(self.copy))
+
+    def test_decision_setup_is_required(self):
+        (self.copy / 'skills/ask-multiple-choice/setup.md').unlink()
+        self.assertTrue(validator.validate(self.copy))
+
+    def test_optional_activation_is_preserved(self):
+        path = self.copy / 'skills/ask-multiple-choice/SKILL.md'
+        path.write_text(path.read_text().replace('disable-model-invocation: true\n', ''))
+        self.assertTrue(any('activation' in x for x in validator.validate(self.copy)))
+
+    def test_real_planning_rows_are_not_bundled(self):
+        path = self.copy / 'skills/project-management/templates/delivery-ledger.csv'
+        path.write_text(path.read_text() + 'unapproved-project-data\n')
+        self.assertTrue(any('synthetic header' in x for x in validator.validate(self.copy)))
+
+    def test_extra_planning_payload_is_denied(self):
+        (self.copy / 'skills/project-management/templates/extra.csv').write_text('unexpected\n')
+        self.assertTrue(any('undeclared non-guidance' in x for x in validator.validate(self.copy)))
+
+    def test_decision_guidance_not_approval_backend(self):
+        text = ' '.join((self.copy / 'skills/ask-multiple-choice/SKILL.md').read_text().split())
+        for required in ('Never invent a choice', 'not cryptographic action', 'actual rendered image',
+                         'already covered', 'no approval broker'):
+            self.assertIn(required, text)
+
     def test_missing_reference_is_denied(self):
         (self.copy / 'skills/shoshin-known-unknowns/reference.md').unlink()
         self.assertTrue(any('missing linked file' in x for x in validator.validate(self.copy)))
