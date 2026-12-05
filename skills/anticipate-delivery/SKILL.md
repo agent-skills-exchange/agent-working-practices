@@ -42,6 +42,25 @@ claiming a speedup: a cache hit or larger cache can still make CI slower. Cache
 useful inputs, not everything indiscriminately. If nothing is reusable, document
 that concrete exception rather than inventing a cache or skipping the design.
 
+When repeated toolchain setup dominates slow CI, prefer an approved, versioned
+prebuilt toolchain image over reinstalling tools or repacking whole SDK trees
+on every run. Pin consumption to a verified immutable digest. Build images for
+intentional toolchain changes, not each application commit. On self-hosted
+runners reuse persistent local Docker layers; keep mutable project dependency
+and task-output caches separate, verified and job-private.
+
+Publish trusted images only from reviewed, accepted source through the approved
+publisher with least-privilege permissions. Use a minimal allowlisted context;
+exclude application source, private assets/dependencies, credentials and runtime
+data from image contexts and layers. Retain toolchain version/checksum checks,
+provenance, invalidation and a known-source cold recovery path.
+
+Include image build, pull and unpack, cache capture and restore, cleanup and
+retained storage in the comparison. Report one-time image production separately
+from recurring cold/warm job totals. Images do not fix queue contention and
+do not inherently save time; choose this route from measured costs, not from
+a green build, layer hit or longer timeout.
+
 Preserve required tests, review, genuine current-source CI, checksum/lockfile
 validation, privacy, runner capacity and security controls. Do not gain speed by
 skipping gates, extending timeouts or changing executors without approval. Use
