@@ -56,6 +56,55 @@ class Packages(unittest.TestCase):
         (self.copy / 'skills/shoshin-known-unknowns/reference.md').unlink()
         self.assertTrue(any('missing linked file' in x for x in validator.validate(self.copy)))
 
+    def test_authoring_source_closure_is_required(self):
+        for relative in ('reference.md', 'setup.md', 'templates/skill.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills/skill-authoring' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_authoring_is_optional(self):
+        path = self.copy / 'skills/skill-authoring/SKILL.md'
+        path.write_text(path.read_text().replace('disable-model-invocation: true\n', ''))
+        self.assertTrue(any('activation' in x for x in validator.validate(self.copy)))
+
+    def test_authoring_preserves_behaviour_not_just_size(self):
+        text = ' '.join((self.copy / 'skills/skill-authoring/SKILL.md').read_text().split())
+        for required in ('Prefer editing the related canonical owner', 'narrow trigger',
+                         'advisory source conventions', 'not universal validation limits',
+                         'not proof that the capability survived', 'not runtime, token use, cost or quality'):
+            self.assertIn(required, text)
+
+    def test_authoring_requires_complete_recoverable_dependencies(self):
+        text = ' '.join((self.copy / 'skills/skill-authoring/SKILL.md').read_text().split())
+        for required in ('every required first-party', 'complete closure',
+                         'immutable revisions/subpaths', 'Do not vendor maintained upstream',
+                         'local commit or unreachable pin is not a backup',
+                         'Validate a published replacement before switching callers'):
+            self.assertIn(required, text)
+
+    def test_authoring_retains_real_review_and_intake_controls(self):
+        text = ' '.join((self.copy / 'skills/skill-authoring/SKILL.md').read_text().split())
+        for required in ('host-approved static skill-security intake',
+                         'Never create suppressions', 'Required comprehensive/independent/security review',
+                         'No review provider or exception is bundled',
+                         'obtain independent comprehensive review',
+                         'failed, missing, malformed, skipped or stale review is not approval',
+                         'active-chat adoption'):
+            self.assertIn(required, text)
+
+    def test_authoring_does_not_bundle_a_private_auditor(self):
+        import json
+        package = self.copy / 'skills/skill-authoring'
+        manifest = json.loads((package / 'dependencies.json').read_text())
+        for field in ('software', 'skills', 'network', 'credentials', 'hosts'):
+            self.assertEqual([], manifest[field])
+        self.assertFalse((package / 'scripts').exists())
+        text = ' '.join((package / 'setup.md').read_text().split())
+        self.assertIn('No structural auditor, scanner, reviewer, installer or authority verifier is bundled', text)
+
     def test_command_reference_closure_is_required(self):
         for relative in ('agent-collaboration/lane-check.md',
                          'agent-collaboration/integration-review.md', 'project-management/status.md'):
