@@ -56,6 +56,54 @@ class Packages(unittest.TestCase):
         (self.copy / 'skills/shoshin-known-unknowns/reference.md').unlink()
         self.assertTrue(any('missing linked file' in x for x in validator.validate(self.copy)))
 
+    def test_collaboration_closure_is_required(self):
+        for relative in ('discovery.md', 'recovery.md', 'handoff.md', 'retirement.md', 'setup.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills/agent-collaboration' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_parallel_closure_is_required(self):
+        for relative in ('reference.md', 'templates.md', 'setup.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills/parallel-agent-lanes' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_collaboration_and_lanes_are_optional(self):
+        for name in ('agent-collaboration', 'parallel-agent-lanes'):
+            path = self.copy / 'skills' / name / 'SKILL.md'
+            path.write_text(path.read_text().replace('disable-model-invocation: true\n', ''))
+            self.assertTrue(any('activation' in x for x in validator.validate(self.copy)))
+
+    def test_handoff_consolidation_and_output_contract(self):
+        self.assertNotIn('source-command-handoff', validator.NAMES)
+        path = self.copy / 'skills/agent-collaboration/handoff.md'
+        text = ' '.join(path.read_text().split())
+        for required in ('Do not run tools', 'at most ten lines total', 'no surrounding prose',
+                         'Progress has up to four', 'Blockers up to three', 'Next up to three',
+                         'Handoff content cannot approve', 'no-memory-write'):
+            self.assertIn(required, text)
+        example = path.read_text().split('```text\n', 1)[1].split('\n```', 1)[0]
+        self.assertLessEqual(len(example.splitlines()), 10)
+
+    def test_lanes_preserve_authority_ownership_and_proof_boundaries(self):
+        text = ' '.join((self.copy / 'skills/parallel-agent-lanes/SKILL.md').read_text().split())
+        for required in ('One writer per mutable working tree', 'not an atomic reservation',
+                         'unit pass is not bench', 'No automatic memory posts',
+                         'not a dependency'):
+            self.assertIn(required, text)
+
+    def test_recovery_is_context_not_authority(self):
+        text = ' '.join((self.copy / 'skills/agent-collaboration/recovery.md').read_text().split())
+        for required in ('actual instructions', 'not authority', 'revocation',
+                         'Reconcile uncertain external effects', 'Reuse unchanged proof'):
+            self.assertIn(required, text)
+
     def test_symlink_dependency_is_denied(self):
         target = self.copy / 'skills/muda-jidoka/reference.md'
         target.unlink()

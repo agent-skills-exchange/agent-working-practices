@@ -13,7 +13,9 @@
     "anticipate-delivery": {"manifest": "skills/anticipate-delivery/dependencies.json"},
     "action-risk-colour": {"manifest": "skills/action-risk-colour/dependencies.json"},
     "project-management": {"manifest": "skills/project-management/dependencies.json"},
-    "ask-multiple-choice": {"manifest": "skills/ask-multiple-choice/dependencies.json"}
+    "ask-multiple-choice": {"manifest": "skills/ask-multiple-choice/dependencies.json"},
+    "agent-collaboration": {"manifest": "skills/agent-collaboration/dependencies.json"},
+    "parallel-agent-lanes": {"manifest": "skills/parallel-agent-lanes/dependencies.json"}
   },
   "development": {
     "os": "linux",
