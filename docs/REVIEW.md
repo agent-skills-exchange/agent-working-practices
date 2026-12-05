@@ -1,5 +1,45 @@
 # Development review and known limits
 
+## 5 December 2026 — skill-authoring guidance migration
+
+The collection now has15 independent skills. Skill-authoring includes a focused
+entrypoint, design/change-review reference, synthetic entrypoint template,
+setup/recovery contract and guidance-only dependency manifest. It preserves
+existing-owner preference, narrow optional loading, progressive disclosure,
+complete dependency/provenance/licence closure and safe canonical replacement.
+Useful behaviour and mandatory controls must survive simplification; source
+size targets remain advisory and do not establish runtime/token/cost benefits.
+
+Material shared-instruction/recovery/tool/workflow changes retain independent
+comprehensive review unless an explicit live project exception covers the exact
+route. Required security review, real publishers, CI, signing and authority stay
+with their actual host/project owners. No specific provider or general waiver
+is bundled. The signed local-self-review route selected for this migration is
+not exported as a default for future skill changes.
+
+All required first-party guidance is included, with no executable, network,
+credential or sibling dependency. Existing host-specific audit code/tests remain
+private and unchanged: they include personal name/layout conventions and a
+PyYAML dependency. They are not hidden prerequisites or a newly ported checker.
+Actual structural/static/review/installer interfaces are external host contracts.
+Their absence blocks the affected validation claim/action, not reading guidance.
+Private people/examples/history, paths, memory locations and tool settings stay
+out. No installed authoring skill, helper or caller is changed.
+
+The added skill passes unchanged managed risk/execution/completeness gates
+with complete declared coverage, score0/LOW, no findings or suppressions.
+36 repository tests pass; all15 manifests and45 rejection cases pass the
+existing pinned ASE checker. Six added tests check closure, optional activation,
+behaviour-vs-size, recoverable dependencies, review/intake controls and the absent
+private auditor. The original14 public skills remain unchanged from the base.
+
+Review is honest local self-review under the explicitly approved project route,
+not independent/Preloop approval. Required genuine exact-head/current-base CI,
+signed publication and protected non-admin merge remain mandatory. Fresh remote
+qualification is recorded against the delivered revision separately. This does
+not prove live authoring outcomes, correct arbitrary generated skills, host
+auditor portability, installed caller cutover, active-chat adoption or release.
+
 ## 5 December 2026 — remaining command-wrapper consolidation
 
 The collection remains14 skills. Generic behaviour from three command wrappers

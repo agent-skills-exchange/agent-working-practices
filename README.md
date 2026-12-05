@@ -1,6 +1,6 @@
 # Agent working practices
 
-Fourteen optional [Agent Skills](https://agentskills.io/specification) for planning,
+Fifteen optional [Agent Skills](https://agentskills.io/specification) for planning,
 evidence, improvement, feedback and considerate shared work. This is development
 source, not an installed policy pack.
 
@@ -22,6 +22,7 @@ Canonical source: [agent-skills-exchange/agent-working-practices](https://github
 | [ask-multiple-choice](skills/ask-multiple-choice/SKILL.md) | Small useful questions through the host-approved surface; no invented answers or approval substitution. |
 | [agent-collaboration](skills/agent-collaboration/SKILL.md) | Optional discovery, ownership, recovery/handoff, read-only lane checks and integration planning. |
 | [parallel-agent-lanes](skills/parallel-agent-lanes/SKILL.md) | Multiple agents with explicit write boundaries, durable work items and target-specific proof. |
+| [skill-authoring](skills/skill-authoring/SKILL.md) | Create or simplify focused skills with complete dependencies, useful behaviour and required validation preserved. |
 
 One repository is the canonical source for this collection. Each skill has its
 own directory and local references; it can be installed separately. Reading one
@@ -46,14 +47,14 @@ provided here.
 
 ## Dependencies and recovery
 
-All fourteen guidance features have no required external skill or executable
+All fifteen guidance features have no required external skill or executable
 dependencies. Their Markdown reference files are included. Related skills are
 optional navigation, not prerequisites. Karma feedback additionally includes an
 optional Linux/Python ledger helper, its tests and private-recovery instructions.
 No live feedback data is included or accessed by package tests. There are no
 runtime scripts to fetch from an author's laptop. Each skill's `dependencies.json` uses the existing
 Agent Skills Exchange dependency profile; its metadata points to that manifest.
-The root `dependencies.json` indexes the fourteen declarations and records validation
+The root `dependencies.json` indexes the fifteen declarations and records validation
 tooling. It is not a second installer or resolver.
 
 Repository validation uses Linux, Python 3.11 or newer and its standard library
