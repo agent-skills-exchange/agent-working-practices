@@ -56,6 +56,51 @@ class Packages(unittest.TestCase):
         (self.copy / 'skills/shoshin-known-unknowns/reference.md').unlink()
         self.assertTrue(any('missing linked file' in x for x in validator.validate(self.copy)))
 
+    def test_experience_source_closure_is_required(self):
+        for relative in ('reference.md', 'setup.md', 'templates/brief.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills/experience-aware-collaboration' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_experience_is_optional(self):
+        path = self.copy / 'skills/experience-aware-collaboration/SKILL.md'
+        path.write_text(path.read_text().replace('disable-model-invocation: true\n', ''))
+        self.assertTrue(any('activation' in x for x in validator.validate(self.copy)))
+
+    def test_experience_is_confirmed_and_does_not_grant_authority(self):
+        text = ' '.join((self.copy / 'skills/experience-aware-collaboration/SKILL.md').read_text().split())
+        for required in ('Do not infer junior/senior/contractor status', 'ask the host-authorised principal',
+                         'Domain expertise does not confer', 'not execution authority',
+                         'do not silently rewrite', 'Experience is task-specific'):
+            self.assertIn(required, text)
+
+    def test_experience_preserves_supervision_ladder(self):
+        text = ' '.join((self.copy / 'skills/experience-aware-collaboration/SKILL.md').read_text().split())
+        for required in ('Pre-brief:', 'Current source:', 'One concern:', 'Configuration boundary:',
+                         'Known-good smoke:', 'Review before integration:', 'Hold live application:',
+                         'per-check PASS/FAIL', 'a revert is also a write'):
+            self.assertIn(required, text)
+
+    def test_experience_respects_existing_review_and_private_records(self):
+        text = ' '.join((self.copy / 'skills/experience-aware-collaboration/SKILL.md').read_text().split())
+        for required in ('designated principal/senior reviewer', 'required by the supervised-contribution agreement',
+                         'Do not configure a new universal human-approval branch rule',
+                         'does not assign people, send messages, change profiles'):
+            self.assertIn(required, text)
+
+    def test_experience_is_guidance_without_people_backend(self):
+        import json
+        package = self.copy / 'skills/experience-aware-collaboration'
+        manifest = json.loads((package / 'dependencies.json').read_text())
+        for field in ('software', 'skills', 'network', 'credentials', 'hosts'):
+            self.assertEqual([], manifest[field])
+        text = ' '.join((package / 'setup.md').read_text().split())
+        self.assertIn('No actual person is classified', text)
+        self.assertIn('not bundled services or a new people schema', text)
+
     def test_authoring_source_closure_is_required(self):
         for relative in ('reference.md', 'setup.md', 'templates/skill.md'):
             with self.subTest(relative=relative):

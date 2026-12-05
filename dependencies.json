@@ -16,7 +16,8 @@
     "ask-multiple-choice": {"manifest": "skills/ask-multiple-choice/dependencies.json"},
     "agent-collaboration": {"manifest": "skills/agent-collaboration/dependencies.json"},
     "parallel-agent-lanes": {"manifest": "skills/parallel-agent-lanes/dependencies.json"},
-    "skill-authoring": {"manifest": "skills/skill-authoring/dependencies.json"}
+    "skill-authoring": {"manifest": "skills/skill-authoring/dependencies.json"},
+    "experience-aware-collaboration": {"manifest": "skills/experience-aware-collaboration/dependencies.json"}
   },
   "development": {
     "os": "linux",

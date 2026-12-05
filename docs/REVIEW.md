@@ -1,5 +1,43 @@
 # Development review and known limits
 
+## 5 December 2026 — experience-aware collaboration migration
+
+The collection now has16 independently usable skills. Experience-aware
+collaboration includes its entrypoint, brief/review reference, synthetic brief,
+setup/private-boundary contract and guidance-only manifest. It preserves
+confirmed task-specific engagement/support needs and proportionate principal,
+peer, contractor and supervised-contributor briefs without exporting actual
+people or permanent competence judgements.
+
+All seven supervised-contribution safeguards remain: pre-brief, current source,
+one concern, protected configuration, actual known-good smoke results, designated
+review and a hold on unapproved live patch application. Pairing agents gain no
+extra rights. Failed checks stop affected work; even a revert needs scope.
+Domain expertise and private directory records are not authority. Preserve the
+actual contribution/review agreement without adding universal manual branch
+rules or weakening existing supervision. No automatic profile/memory updates,
+messages, assignments, retrospective or tool enablement is introduced.
+
+Private names, seed role tables, personal relationships, directory/memory fields
+and locations, customer/channel rules and machine settings remain unchanged and
+excluded. No required sibling skill, executable, network, credential or people
+backend is bundled. Host interfaces remain explicit external prerequisites for
+actual use, not hidden author-laptop dependencies.
+
+42 repository tests pass;16 manifests/48 rejection cases pass the existing pinned
+ASE checker. The new managed static scan passes unchanged risk/execution/
+completeness gates at score0/LOW with no findings or suppressions. Six added tests
+cover closure, optional activation, confirmed experience/authority, all seven
+safeguards, actual review/privacy boundaries and absence of a people backend.
+Original15 public skills are unchanged.
+
+Review is honest local self-review under the explicitly approved project route,
+not independent/Preloop approval. Signed publication, genuine exact-head/current-
+base CI and protected non-admin merge remain required. Fresh remote qualification
+is separately bound to the delivered revision. No live people record, host/caller
+policy or service is changed. Source tests do not prove competence, actual
+supervision, real-machine results, messaging, runtime enforcement or adoption.
+
 ## 5 December 2026 — skill-authoring guidance migration
 
 The collection now has15 independent skills. Skill-authoring includes a focused
