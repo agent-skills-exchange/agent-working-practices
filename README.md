@@ -1,6 +1,6 @@
 # Agent working practices
 
-Sixteen optional [Agent Skills](https://agentskills.io/specification) for planning,
+Nineteen optional [Agent Skills](https://agentskills.io/specification) for planning,
 evidence, improvement, feedback and considerate shared work. This is development
 source, not an installed policy pack.
 
@@ -24,6 +24,9 @@ Canonical source: [agent-skills-exchange/agent-working-practices](https://github
 | [parallel-agent-lanes](skills/parallel-agent-lanes/SKILL.md) | Multiple agents with explicit write boundaries, durable work items and target-specific proof. |
 | [skill-authoring](skills/skill-authoring/SKILL.md) | Create or simplify focused skills with complete dependencies, useful behaviour and required validation preserved. |
 | [experience-aware-collaboration](skills/experience-aware-collaboration/SKILL.md) | Adapt briefs/coaching to confirmed support needs, preserve supervised-contribution safeguards and keep people records private. |
+| [github-pr-submission](skills/github-pr-submission/SKILL.md) | Complete own-repository delivery through contribution rules, actual review/CI and authorised protected integration. |
+| [review](skills/review/SKILL.md) | Exact-candidate review, configured route identity, honest exceptions and complete findings. |
+| [preloop](skills/preloop/SKILL.md) | Requested native App review, source/result/publication bindings and supported failure recovery. |
 
 One repository is the canonical source for this collection. Each skill has its
 own directory and local references; it can be installed separately. Reading one
@@ -48,14 +51,14 @@ provided here.
 
 ## Dependencies and recovery
 
-All sixteen guidance features have no required external skill or executable
+All nineteen guidance features have no required external skill or executable
 dependencies. Their Markdown reference files are included. Related skills are
 optional navigation, not prerequisites. Karma feedback additionally includes an
 optional Linux/Python ledger helper, its tests and private-recovery instructions.
 No live feedback data is included or accessed by package tests. There are no
 runtime scripts to fetch from an author's laptop. Each skill's `dependencies.json` uses the existing
 Agent Skills Exchange dependency profile; its metadata points to that manifest.
-The root `dependencies.json` indexes the sixteen declarations and records validation
+The root `dependencies.json` indexes the nineteen declarations and records validation
 tooling. It is not a second installer or resolver.
 
 Repository validation uses Linux, Python 3.11 or newer and its standard library

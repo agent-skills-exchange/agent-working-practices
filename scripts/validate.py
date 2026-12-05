@@ -15,6 +15,7 @@ NAMES = frozenset({
     'agent-collaboration', 'parallel-agent-lanes',
     'skill-authoring',
     'experience-aware-collaboration',
+    'github-pr-submission', 'review', 'preloop',
 })
 KARMA_SCRIPTS = frozenset({'scripts/karma.py', 'scripts/test_karma.py'})
 PLANNING_TEMPLATE = 'templates/delivery-ledger.csv'
@@ -85,7 +86,8 @@ def validate(root: Path) -> list[str]:
             elif manifest.get('software') != []:
                 errors.append(f'{name}: dependency change requires reviewed immutable pins: software')
             if name in {'project-management', 'ask-multiple-choice', 'agent-collaboration',
-                        'parallel-agent-lanes', 'skill-authoring', 'experience-aware-collaboration'}:
+                        'parallel-agent-lanes', 'skill-authoring', 'experience-aware-collaboration',
+                        'github-pr-submission', 'review', 'preloop'}:
                 required = {'setup.md'}
                 required |= {
                     'project-management': {'references/requirements-and-scope.md', 'references/estimation-and-resourcing.md',
@@ -96,6 +98,9 @@ def validate(root: Path) -> list[str]:
                     'parallel-agent-lanes': {'reference.md', 'templates.md'},
                     'skill-authoring': {'reference.md', 'templates/skill.md'},
                     'experience-aware-collaboration': {'reference.md', 'templates/brief.md'},
+                    'github-pr-submission': {'reference.md'},
+                    'review': {'reference.md'},
+                    'preloop': {'native.md', 'recovery.md'},
                 }[name]
                 for relative in required:
                     if not (package / relative).is_file() or (package / relative).is_symlink():

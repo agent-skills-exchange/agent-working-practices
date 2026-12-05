@@ -56,6 +56,53 @@ class Packages(unittest.TestCase):
         (self.copy / 'skills/shoshin-known-unknowns/reference.md').unlink()
         self.assertTrue(any('missing linked file' in x for x in validator.validate(self.copy)))
 
+    def test_delivery_source_closure_is_required(self):
+        for relative in ('github-pr-submission/reference.md', 'review/setup.md',
+                         'preloop/native.md', 'preloop/recovery.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_delivery_skills_are_optional(self):
+        for name in ('github-pr-submission', 'review', 'preloop'):
+            path = self.copy / 'skills' / name / 'SKILL.md'
+            path.write_text(path.read_text().replace('disable-model-invocation: true\n', ''))
+            self.assertTrue(any('activation' in x for x in validator.validate(self.copy)))
+
+    def test_pr_delivery_preserves_scope_and_real_merge_gates(self):
+        text = ' '.join((self.copy / 'skills/github-pr-submission/SKILL.md').read_text().split())
+        for required in ('Review-only stays read-only', 'do not create upstream PRs',
+                         'Never use an admin bypass', 'exact head/current base',
+                         'Credentials and software signatures are not action approval',
+                         'Source merged is not deployed'):
+            self.assertIn(required, text)
+
+    def test_review_exception_is_scoped_and_honest(self):
+        text = ' '.join((self.copy / 'skills/review/SKILL.md').read_text().split())
+        for required in ('original live authority', 'expiry', 'revocation',
+                         'self-review as self-review', 'No new human-approval fallback',
+                         'review request is read-only', 'similarly named hosted check'):
+            self.assertIn(required, text)
+
+    def test_preloop_native_clone_and_controller_boundary(self):
+        text = ' '.join((self.copy / 'skills/preloop/SKILL.md').read_text().split())
+        for required in ('authenticates and clones', 'Failed clone/authentication cannot be bypassed',
+                         'runtime receives no GitHub write credentials', 'No separate publisher',
+                         'Execution success alone is not review success', 'No model polling'):
+            self.assertIn(required, text)
+
+    def test_preloop_recovery_preserves_artifact_and_does_not_repeat_inference(self):
+        text = ' '.join((self.copy / 'skills/preloop/recovery.md').read_text().split())
+        for required in ('authoritative artifact, not chat output', 'through EOF',
+                         'digest/challenge', 'do not broadly strip unknown/duplicate fields',
+                         'another paid review is not a parser test',
+                         'corrected parser/fixture needs focused offline tests',
+                         'Publication failure after a valid result'):
+            self.assertIn(required.lower(), text.lower())
+
     def test_experience_source_closure_is_required(self):
         for relative in ('reference.md', 'setup.md', 'templates/brief.md'):
             with self.subTest(relative=relative):

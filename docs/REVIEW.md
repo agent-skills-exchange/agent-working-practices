@@ -1,5 +1,43 @@
 # Development review and known limits
 
+## 5 December 2026 — review and delivery guidance migration
+
+The collection now has19 independently usable skills, covering the working-
+practices owner map's19 distinct public names. New github-pr-submission, review
+and preloop packages include complete first-party references/setup/manifests.
+They preserve contribution rules, actual review/CI, exact head/current base,
+single trigger/route, genuine result/publication, honest scoped exceptions,
+protected integration and source/deployment/acceptance distinctions.
+
+Preloop guidance uses native repository clone and verified checkout, read-only
+worker/model, controller-owned validated publication and authenticated completion.
+Complete diff/result bindings and supported idempotent publication recovery
+remain mandatory. Worker code receives no publication credentials. Retired
+callback/publisher and Actions-only recipes are not exported as fallbacks.
+Actual required review and specialist gates remain with the host/project;
+provider failure creates no exception, replacement reviewer or fake green status.
+
+Private service/organisation/model/account/credential bindings, people denylists,
+customer boundaries, signing mechanics and host helper scripts stay private and
+unchanged. No runtime, client, reviewer, scanner, publisher or credentials are
+bundled. Guidance depends on no executable/network/sibling skill; actual service
+operations still need their own supported interfaces and live coverage.
+
+48 tests pass;19 manifests/57 rejection cases pass the existing pinned ASE
+checker. All three added skills pass unchanged managed risk/execution/completeness
+gates at score0/LOW with no findings or suppressions. Six added tests check source
+closure, optional activation, contribution/merge scope, honest review exceptions,
+native clone/controller boundaries and complete artifact/recovery semantics.
+The original16 public skills remain unchanged from the current base.
+
+Review is honest local self-review under this migration's explicitly signed
+project route, not independent/Preloop approval. Required genuine exact-head/
+current-base CI, signed publication and protected non-admin merge still apply.
+Fresh source recovery is separately recorded against the delivered revision.
+No live review integration, host policy, installed caller, provider/model or
+service is changed. Source checks prove neither service/API compatibility,
+actual review/publication, configured rollout, installation nor chat adoption.
+
 ## 5 December 2026 — experience-aware collaboration migration
 
 The collection now has16 independently usable skills. Experience-aware
