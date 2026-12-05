@@ -1,5 +1,53 @@
 # Development review and known limits
 
+## 5 December 2026 — collaboration and handoff migration
+
+Two additional independent guidance packages bring the collection to fourteen:
+agent-collaboration and parallel-agent-lanes. The former incorporates the concise
+handoff-only command as a reference, not a third public skill. All required
+references, synthetic templates and guidance-only manifests are included.
+The original twelve packages are unchanged from the current public base.
+
+Coverage includes optional task-specific discovery, user-source provenance,
+single ownership, checkpoint/recovery, safe worktree retirement, credential
+versus action approval, lane charters, durable work items and target-specific
+proof. Handoff-only preserves no tools/implementation, a single text fence and
+the ten-line total. Merely loading the package does not invoke that output mode.
+Communication, project admission and execution authority remain distinct.
+
+Private host paths/accounts, customer and peer examples, enrolled keys, memory
+rooms, ticket/wake implementations, optional-tool catalogue, voice wrappers and
+historical records are not included. Setup documents describe external host
+contracts without claiming runtime support. Old ticket-polling and first-ACK
+conventions are not promoted into monitoring permission or atomic reservation.
+The host's actual merge controls apply, not a universal manual-merge rule.
+No installed caller, memory/approval integration, authority control or service
+is changed by source publication.
+
+Both added skills pass unchanged managed static risk/execution/completeness
+gates with complete declared coverage. Parallel-agent-lanes has no findings.
+Agent-collaboration scores5/LOW and retains two LOW EA3 findings: "expand scope"
+in handoff.md and "broaden scope" in recovery.md. Both occur in prohibitions:
+handoff cannot expand scope, and a checkpoint is not an instruction to broaden
+scope. Source review confirms these are scope restrictions, not added agency.
+The formatter marks both reported locations INVALID_LINE/unverified; the raw
+report and actual source were checked rather than treating those links as proof.
+Findings and needs-review recommendation remain visible. No suppression,
+baseline, detector wording removal or gate/threshold/network change was used.
+
+All25 packaging/regression tests pass; all14 manifests and42 rejection cases
+pass the existing pinned ASE checker. The six added tests cover missing source
+closure, optional activation, handoff consolidation/output shape and explicit
+authority/ownership/proof boundaries. These are source checks, not a test of a
+running team, lock broker, archive service or approval verifier.
+
+Review is honest local self-review under the explicitly selected project route,
+not independent/Preloop approval. Required genuine exact-head/current-base CI,
+signed publication and protected non-admin merge remain mandatory. Fresh remote
+qualification is recorded against the delivered revision separately; this note
+does not itself establish remote publication, release, caller migration or
+new-host installation. MemPalace and human-agreement reviews remain separate.
+
 ## 5 December 2026 — planning and decision-question migration
 
 Two additional independent guidance packages bring the collection to twelve:

@@ -12,6 +12,7 @@ NAMES = frozenset({
     'toyota-way-practices', 'working-patterns', 'respect-for-people',
     'kyosei', 'karma-feedback',
     'project-management', 'ask-multiple-choice',
+    'agent-collaboration', 'parallel-agent-lanes',
 })
 KARMA_SCRIPTS = frozenset({'scripts/karma.py', 'scripts/test_karma.py'})
 PLANNING_TEMPLATE = 'templates/delivery-ledger.csv'
@@ -81,10 +82,15 @@ def validate(root: Path) -> list[str]:
                     errors.append(f'{name}: missing private-recovery/setup instructions')
             elif manifest.get('software') != []:
                 errors.append(f'{name}: dependency change requires reviewed immutable pins: software')
-            if name in {'project-management', 'ask-multiple-choice'}:
+            if name in {'project-management', 'ask-multiple-choice', 'agent-collaboration', 'parallel-agent-lanes'}:
                 required = {'setup.md'}
-                required |= ({'references/requirements-and-scope.md', 'references/estimation-and-resourcing.md',
-                              'templates/issue.md', PLANNING_TEMPLATE} if name == 'project-management' else {'reference.md'})
+                required |= {
+                    'project-management': {'references/requirements-and-scope.md', 'references/estimation-and-resourcing.md',
+                                           'templates/issue.md', PLANNING_TEMPLATE},
+                    'ask-multiple-choice': {'reference.md'},
+                    'agent-collaboration': {'discovery.md', 'recovery.md', 'handoff.md', 'retirement.md'},
+                    'parallel-agent-lanes': {'reference.md', 'templates.md'},
+                }[name]
                 for relative in required:
                     if not (package / relative).is_file() or (package / relative).is_symlink():
                         errors.append(f'{name}: missing required first-party file: {relative}')
