@@ -56,6 +56,45 @@ class Packages(unittest.TestCase):
         (self.copy / 'skills/shoshin-known-unknowns/reference.md').unlink()
         self.assertTrue(any('missing linked file' in x for x in validator.validate(self.copy)))
 
+    def test_command_reference_closure_is_required(self):
+        for relative in ('agent-collaboration/lane-check.md',
+                         'agent-collaboration/integration-review.md', 'project-management/status.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_lane_check_is_read_only_and_coverage_honest(self):
+        text = ' '.join((self.copy / 'skills/agent-collaboration/lane-check.md').read_text().split())
+        for required in ('Report only', 'do not edit files', 'WORK', 'WAITING', 'UP TO DATE',
+                         'UNKNOWN', 'superseded by verified DONE', 'Neither WORK',
+                         'one bounded observation', 'Take no next action'):
+            self.assertIn(required, text)
+
+    def test_integration_plan_preserves_real_gates_and_scope(self):
+        text = ' '.join((self.copy / 'skills/agent-collaboration/integration-review.md').read_text().split())
+        for required in ('Produce a proposal', 'Review-only remains read-only',
+                         'review comments, issue comments and unresolved threads',
+                         'publisher, coverage', 'actual blocking-finding policy',
+                         'changed base', 'Readiness is distinct from authority',
+                         'Do not automatically create memory', 'Start no automatic execution'):
+            self.assertIn(required, text)
+
+    def test_project_status_is_read_only_and_source_attributed(self):
+        text = ' '.join((self.copy / 'skills/project-management/status.md').read_text().split())
+        for required in ('Do not edit', 'never folder basename', 'one bounded observation',
+                         'failed lookup never proves', 'unresolved contradiction',
+                         'Attribute retrieved claims', 'actual user instruction and live authority'):
+            self.assertIn(required, text)
+
+    def test_command_wrappers_are_consolidated_not_added_as_skills(self):
+        for name in ('source-command-anything-else', 'source-command-conductor',
+                     'source-command-project-status'):
+            self.assertNotIn(name, validator.NAMES)
+            self.assertFalse((self.copy / 'skills' / name).exists())
+
     def test_collaboration_closure_is_required(self):
         for relative in ('discovery.md', 'recovery.md', 'handoff.md', 'retirement.md', 'setup.md'):
             with self.subTest(relative=relative):

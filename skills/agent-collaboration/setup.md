@@ -24,6 +24,12 @@ approval system. No host paths, enrolled keys, customer records or historical
 messages are bundled. Do not widen permissions to make an unavailable service
 work. State the missing prerequisite and stop only the affected operation.
 
+The lane-check and integration-review references replace no local command by
+installation alone. Live directories, requests, VCS/review endpoints, project
+contracts and test facilities are separately supplied scoped inputs. An absent
+record or interface is a coverage gap, not an empty inbox or a passed gate.
+Project-specific command compatibility and any publication remain host concerns.
+
 Keep private configuration and recovery material in independent private custody.
 After reinstalling, verify the host's real interfaces and current authority
 before use. Package tests establish self-contained source, not live operation,

@@ -137,6 +137,10 @@ repository labels provide a portable fallback. Inspect existing conventions
 first. Do not expand token permissions merely to inspect a Project. Creation,
 updates and publication follow existing authority and GitHub submission rules.
 
+For an explicitly requested read-only project/multi-lane snapshot, use
+[project status](status.md). Project-specific commands supply scoped parameters,
+not duplicate procedures or permission to write, publish or start the next work.
+
 
 Read [project integration and recovery](setup.md) for the private inputs and
 unsupported operations. This procedure grants no implementation or publication

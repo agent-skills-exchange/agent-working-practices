@@ -18,9 +18,9 @@ Canonical source: [agent-skills-exchange/agent-working-practices](https://github
 | [poka-yoke](skills/poka-yoke/SKILL.md) | Similar symptoms or false-ready signals cause wrong next steps. |
 | [anticipate-delivery](skills/anticipate-delivery/SKILL.md) | Preparing complete project scope and delivery prerequisites. |
 | [action-risk-colour](skills/action-risk-colour/SKILL.md) | Explaining the type and severity of a consequential action. |
-| [project-management](skills/project-management/SKILL.md) | Requirements, scope, non-negotiables, honest effort/dependency/capacity planning. |
+| [project-management](skills/project-management/SKILL.md) | Requirements, scope, non-negotiables, honest effort/dependency/capacity planning and read-only project status. |
 | [ask-multiple-choice](skills/ask-multiple-choice/SKILL.md) | Small useful questions through the host-approved surface; no invented answers or approval substitution. |
-| [agent-collaboration](skills/agent-collaboration/SKILL.md) | Optional discovery, ownership, checkpoint/recovery and explicitly requested concise handoff. |
+| [agent-collaboration](skills/agent-collaboration/SKILL.md) | Optional discovery, ownership, recovery/handoff, read-only lane checks and integration planning. |
 | [parallel-agent-lanes](skills/parallel-agent-lanes/SKILL.md) | Multiple agents with explicit write boundaries, durable work items and target-specific proof. |
 
 One repository is the canonical source for this collection. Each skill has its

@@ -1,5 +1,53 @@
 # Development review and known limits
 
+## 5 December 2026 — remaining command-wrapper consolidation
+
+The collection remains14 skills. Generic behaviour from three command wrappers
+is folded into existing owners, rather than adding duplicate command skills:
+the lane-only “anything else?” check and integration/conformance/merge-order
+proposal live in agent-collaboration; read-only project status lives in
+project-management. All three required references are bundled and linked.
+
+Lane checks preserve WORK/WAITING/UP TO DATE, durable-ID stale/completed-item
+reconciliation, own-tree boundaries and no follow-on action. Incomplete evidence
+is UNKNOWN, not a clean verdict. Project snapshots preserve identity/path drift,
+collaboration-first reporting, scoped PR/CI/review evidence, dependencies and
+source contradictions. Integration planning preserves actual contract/schema
+conformance, review findings across relevant endpoints/threads, producer-consumer
+ordering, current-base revalidation and honest end-to-end gaps.
+
+Project/customer contracts, people, specific phase conventions, memory locations,
+reviewer backends and custom worktree helpers stay private. Old unconditional
+memory writes, PR comments and per-merge questions are not turned into public
+permission or new universal gates: use actual host scope and live authority.
+Review-only remains read-only. Tests/builds, new checkouts/removal, publication,
+merge/deploy/device operations need their actual requested scope and coverage.
+Original local wrappers are unchanged; no caller or service is switched here.
+
+The two affected skills pass the existing managed risk/execution/completeness
+gates with complete declared coverage. Collaboration scores6/LOW with three
+LOW EA3 findings: the previously reviewed negated scope wording in handoff.md
+and recovery.md, plus “Directory membership does not expand scope” in
+integration-review.md. Project-management scores3/LOW with one LOW EA3 finding
+on “directory presence does not expand scope” in status.md. All four restrict
+scope, not increase agency. Raw reports and actual sources were checked;
+formatted locations remain INVALID_LINE/unverified. The findings and passive
+needs-review recommendations are retained without suppressions, baseline,
+threshold, wording removal or detector changes. No blocking finding remains.
+
+30 repository tests pass, including five new checks for required closure,
+read-only/coverage semantics, actual integration gates, attributed project status
+and absence of duplicate wrapper skills. All14 manifests and42 rejection cases
+pass the existing pinned ASE checker; no executable/network/credential/sibling
+dependency was added. The other12 skills remain unchanged from the public base.
+
+Review is honest local self-review under the explicitly selected project route,
+not independent/Preloop approval. Signed publication, genuine exact-head/current-
+base CI and protected non-admin merge remain required. Fresh remote qualification
+is recorded separately against the delivered revision. Source checks establish
+neither live project status, integration conformance for a customer, backend
+operation, headless support nor installed command cutover.
+
 ## 5 December 2026 — collaboration and handoff migration
 
 Two additional independent guidance packages bring the collection to fourteen:

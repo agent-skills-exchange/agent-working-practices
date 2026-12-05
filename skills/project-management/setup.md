@@ -1,6 +1,6 @@
 # Project integration and recovery
 
-This package supplies procedure, two references and reusable issue/record
+This package supplies procedure, scope/estimation/status references and reusable issue/record
 templates. It does not supply an issue tracker, account, calendar, customer
 agreement, estimate history or deployment mechanism. Use the existing private
 project record and the host's approved delivery/authority/evidence policies.
