@@ -11,8 +11,10 @@ NAMES = frozenset({
     'anticipate-delivery', 'action-risk-colour',
     'toyota-way-practices', 'working-patterns', 'respect-for-people',
     'kyosei', 'karma-feedback',
+    'project-management', 'ask-multiple-choice',
 })
 KARMA_SCRIPTS = frozenset({'scripts/karma.py', 'scripts/test_karma.py'})
+PLANNING_TEMPLATE = 'templates/delivery-ledger.csv'
 LINK = re.compile(r'\[[^\]]*\]\(([^\s)]+)\)')
 PRIVATE = re.compile(r'/(?:home|Users)/[^/\s]+/|/data_drive/|BWS_ACCESS_TOKEN|TELEGRAM_BOT_TOKEN')
 
@@ -29,7 +31,7 @@ def validate(root: Path) -> list[str]:
     except (OSError, ValueError):
         return errors + ['missing or invalid dependencies.json']
     if set(deps.get('skills', {})) != NAMES:
-        errors.append('dependency declaration must cover exactly the ten skills')
+        errors.append('dependency declaration must cover exactly the named skills')
     skills = root / 'skills'
     if not skills.is_dir():
         return errors + ['missing skills directory']
@@ -79,6 +81,15 @@ def validate(root: Path) -> list[str]:
                     errors.append(f'{name}: missing private-recovery/setup instructions')
             elif manifest.get('software') != []:
                 errors.append(f'{name}: dependency change requires reviewed immutable pins: software')
+            if name in {'project-management', 'ask-multiple-choice'}:
+                required = {'setup.md'}
+                required |= ({'references/requirements-and-scope.md', 'references/estimation-and-resourcing.md',
+                              'templates/issue.md', PLANNING_TEMPLATE} if name == 'project-management' else {'reference.md'})
+                for relative in required:
+                    if not (package / relative).is_file() or (package / relative).is_symlink():
+                        errors.append(f'{name}: missing required first-party file: {relative}')
+                if 'disable-model-invocation: true\n' not in content:
+                    errors.append(f'{name}: missing optional activation control')
             if not manifest.get('platforms'):
                 errors.append(f'{name}: missing declared platforms')
         except (OSError, ValueError):
@@ -92,6 +103,10 @@ def validate(root: Path) -> list[str]:
             if path.name == 'dependencies.json':
                 continue
             if name == 'karma-feedback' and path.relative_to(package).as_posix() in KARMA_SCRIPTS:
+                continue
+            if name == 'project-management' and path.relative_to(package).as_posix() == PLANNING_TEMPLATE:
+                if path.read_text().count('\n') != 1 or not path.read_text().startswith('issue_url,requirement_source,'):
+                    errors.append(f'{name}: planning template must contain only the declared synthetic header')
                 continue
             if path.suffix != '.md':
                 errors.append(f'{name}: undeclared non-guidance file: {path.name}')

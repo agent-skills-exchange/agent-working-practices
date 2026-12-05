@@ -1,5 +1,46 @@
 # Development review and known limits
 
+## 5 December 2026 — planning and decision-question migration
+
+Two additional independent guidance packages bring the collection to twelve:
+project-management and ask-multiple-choice. Planning includes requirements/scope,
+non-negotiables, full-delivery estimates, dependencies/capacity and source-linked
+acceptance, with issue and header-only delivery-record templates. Questions
+preserve small useful choices, actual visual referents, no invented answers and
+the distinction between clarification and execution authority.
+
+All required first-party references/templates and dependency declarations are
+included. Each new skill has no required executable/network/credential dependency;
+actual trackers, question/visual surfaces and approval routes are separately
+supplied and qualified host interfaces, not bundled implementations. Private
+customer rules, contacts, historical cases, backend IDs/timeouts and authority
+settings remain private. No human-agreement or approval-system redesign is made.
+No installed caller, service, live feedback ledger or policy is changed.
+
+Both added skills pass the existing managed static risk/execution/completeness
+gates with complete declared coverage and no suppressions. Project-management
+reports no findings. Ask-multiple-choice retains one MEDIUM EA2 finding at
+score7/LOW: the phrase "no approval" occurs in "supplies no approval broker".
+Source review confirms this describes an absent implementation, not permission
+to bypass approval; the preceding text explicitly preserves all execution
+authority, privacy, security, irreversible-action and review gates. The passive
+recommendation remains needs-review, not a finding-free pass. No wording is
+removed to silence the detector and no gate, threshold or baseline is changed.
+
+The 19 repository packaging/regression tests pass, including standalone
+synthetic-ledger tests inherited from the current public base. These use private
+temporary synthetic state, not the user's feedback ledger. All twelve package
+manifests remain guidance-only except the already-declared optional karma helper.
+
+The selected review is honest local self-review, not independent/Preloop approval.
+Required genuine current-head/current-base CI and protected non-admin merging
+remain mandatory. Package/source tests do not establish graphical backend,
+headless agreement, user acceptance or new-host installation. The existing ten
+packages and their prior findings below retain their original scope; migration
+of two additional procedures does not reopen or silently qualify them.
+
+## Historical baseline — 1 December 2026
+
 Local review, 1 December 2026. Assisted-by: Briar. This is not independent
 security review, a released host integration or proof of enforcement.
 
