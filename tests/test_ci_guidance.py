@@ -48,6 +48,21 @@ class CiGuidance(unittest.TestCase):
         self.assertIn('Include image/cache overhead', section)
         self.assertIn('every required gate', section)
 
+    def test_public_toolchain_choice_is_explicit_and_never_a_silent_fallback(self):
+        text = (ROOT / 'skills/anticipate-delivery/SKILL.md').read_text()
+        for requirement in (
+            "account's repository limits and available credential scopes",
+            'when the user explicitly selects that visibility',
+            'Public pulls may need no credential',
+            'complete allowlisted context, image history and installed inventory',
+            'absent from every\nlayer, not just deleted in a later layer',
+            'Keep project caches separate and\nprivate',
+            'exact resulting scope before acting',
+            'does not authorise a public fallback, billing change or broader token',
+        ):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, text)
+
 
 if __name__ == '__main__':
     unittest.main()

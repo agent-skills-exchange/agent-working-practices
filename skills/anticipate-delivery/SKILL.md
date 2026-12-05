@@ -55,6 +55,21 @@ exclude application source, private assets/dependencies, credentials and runtime
 data from image contexts and layers. Retain toolchain version/checksum checks,
 provenance, invalidation and a known-source cold recovery path.
 
+Choose the registry and image visibility deliberately. Check the selected
+account's repository limits and available credential scopes before designing
+publication. A generic image containing only public build tools can be public
+when the user explicitly selects that visibility; do not require a paid private
+repository for an approved public toolchain. Public pulls may need no credential;
+keep publishing credentials narrowly scoped and separate from consumption.
+
+Public image layers can be copied permanently. Before publishing, inspect the
+complete allowlisted context, image history and installed inventory: application
+source, private dependencies, media and credentials must be absent from every
+layer, not just deleted in a later layer. Keep project caches separate and
+private. If visibility, registry or credential scope changes, reconcile existing
+approval with the exact resulting scope before acting. A blocked private plan
+does not authorise a public fallback, billing change or broader token.
+
 Include image build, pull and unpack, cache capture and restore, cleanup and
 retained storage in the comparison. Report one-time image production separately
 from recurring cold/warm job totals. Images do not fix queue contention and
