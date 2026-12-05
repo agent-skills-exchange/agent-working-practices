@@ -86,9 +86,10 @@ def validate(root: Path) -> list[str]:
                 required = {'setup.md'}
                 required |= {
                     'project-management': {'references/requirements-and-scope.md', 'references/estimation-and-resourcing.md',
-                                           'templates/issue.md', PLANNING_TEMPLATE},
+                                           'templates/issue.md', PLANNING_TEMPLATE, 'status.md'},
                     'ask-multiple-choice': {'reference.md'},
-                    'agent-collaboration': {'discovery.md', 'recovery.md', 'handoff.md', 'retirement.md'},
+                    'agent-collaboration': {'discovery.md', 'recovery.md', 'handoff.md', 'retirement.md',
+                                            'lane-check.md', 'integration-review.md'},
                     'parallel-agent-lanes': {'reference.md', 'templates.md'},
                 }[name]
                 for relative in required:

@@ -75,6 +75,12 @@ When explicitly asked for **handoff only**, follow [the handoff format](handoff.
 stop tools and implementation, return only the compact fenced state block.
 Do not invoke that output mode merely by reading this skill or migrating it.
 
+For an explicit “anything else for this lane?” request, use the read-only
+[lane check](lane-check.md); report work/wait/coverage without starting it.
+For requested conformance and merge-order planning, use [integration review](integration-review.md).
+These are references within this owner, not additional command skills. Neither
+procedure grants permission to post, build, merge, deploy or monitor.
+
 Use [worktree retirement](retirement.md) only within separately authorised
 cleanup scope. Preserve active/unpublished work and verify recovery before
 removal. Loading this guidance never authorises deletion.
