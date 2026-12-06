@@ -11,7 +11,16 @@
     "muda-jidoka": {"manifest": "skills/muda-jidoka/dependencies.json"},
     "poka-yoke": {"manifest": "skills/poka-yoke/dependencies.json"},
     "anticipate-delivery": {"manifest": "skills/anticipate-delivery/dependencies.json"},
-    "action-risk-colour": {"manifest": "skills/action-risk-colour/dependencies.json"}
+    "action-risk-colour": {"manifest": "skills/action-risk-colour/dependencies.json"},
+    "project-management": {"manifest": "skills/project-management/dependencies.json"},
+    "ask-multiple-choice": {"manifest": "skills/ask-multiple-choice/dependencies.json"},
+    "agent-collaboration": {"manifest": "skills/agent-collaboration/dependencies.json"},
+    "parallel-agent-lanes": {"manifest": "skills/parallel-agent-lanes/dependencies.json"},
+    "skill-authoring": {"manifest": "skills/skill-authoring/dependencies.json"},
+    "experience-aware-collaboration": {"manifest": "skills/experience-aware-collaboration/dependencies.json"},
+    "github-pr-submission": {"manifest": "skills/github-pr-submission/dependencies.json"},
+    "review": {"manifest": "skills/review/dependencies.json"},
+    "preloop": {"manifest": "skills/preloop/dependencies.json"}
   },
   "development": {
     "os": "linux",

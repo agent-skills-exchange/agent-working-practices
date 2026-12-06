@@ -24,9 +24,265 @@ class Packages(unittest.TestCase):
     def test_clean_checkout(self):
         self.assertEqual([], validator.validate(self.copy))
 
+    def test_planning_required_reference_is_denied_when_missing(self):
+        (self.copy / 'skills/project-management/references/requirements-and-scope.md').unlink()
+        self.assertTrue(validator.validate(self.copy))
+
+    def test_decision_setup_is_required(self):
+        (self.copy / 'skills/ask-multiple-choice/setup.md').unlink()
+        self.assertTrue(validator.validate(self.copy))
+
+    def test_optional_activation_is_preserved(self):
+        path = self.copy / 'skills/ask-multiple-choice/SKILL.md'
+        path.write_text(path.read_text().replace('disable-model-invocation: true\n', ''))
+        self.assertTrue(any('activation' in x for x in validator.validate(self.copy)))
+
+    def test_real_planning_rows_are_not_bundled(self):
+        path = self.copy / 'skills/project-management/templates/delivery-ledger.csv'
+        path.write_text(path.read_text() + 'unapproved-project-data\n')
+        self.assertTrue(any('synthetic header' in x for x in validator.validate(self.copy)))
+
+    def test_extra_planning_payload_is_denied(self):
+        (self.copy / 'skills/project-management/templates/extra.csv').write_text('unexpected\n')
+        self.assertTrue(any('undeclared non-guidance' in x for x in validator.validate(self.copy)))
+
+    def test_decision_guidance_not_approval_backend(self):
+        text = ' '.join((self.copy / 'skills/ask-multiple-choice/SKILL.md').read_text().split())
+        for required in ('Never invent a choice', 'not cryptographic action', 'actual rendered image',
+                         'already covered', 'no approval broker'):
+            self.assertIn(required, text)
+
     def test_missing_reference_is_denied(self):
         (self.copy / 'skills/shoshin-known-unknowns/reference.md').unlink()
         self.assertTrue(any('missing linked file' in x for x in validator.validate(self.copy)))
+
+    def test_delivery_source_closure_is_required(self):
+        for relative in ('github-pr-submission/reference.md', 'review/setup.md',
+                         'preloop/native.md', 'preloop/recovery.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_delivery_skills_are_optional(self):
+        for name in ('github-pr-submission', 'review', 'preloop'):
+            path = self.copy / 'skills' / name / 'SKILL.md'
+            path.write_text(path.read_text().replace('disable-model-invocation: true\n', ''))
+            self.assertTrue(any('activation' in x for x in validator.validate(self.copy)))
+
+    def test_pr_delivery_preserves_scope_and_real_merge_gates(self):
+        text = ' '.join((self.copy / 'skills/github-pr-submission/SKILL.md').read_text().split())
+        for required in ('Review-only stays read-only', 'do not create upstream PRs',
+                         'Never use an admin bypass', 'exact head/current base',
+                         'Credentials and software signatures are not action approval',
+                         'Source merged is not deployed'):
+            self.assertIn(required, text)
+
+    def test_review_exception_is_scoped_and_honest(self):
+        text = ' '.join((self.copy / 'skills/review/SKILL.md').read_text().split())
+        for required in ('original live authority', 'expiry', 'revocation',
+                         'self-review as self-review', 'No new human-approval fallback',
+                         'review request is read-only', 'similarly named hosted check'):
+            self.assertIn(required, text)
+
+    def test_preloop_native_clone_and_controller_boundary(self):
+        text = ' '.join((self.copy / 'skills/preloop/SKILL.md').read_text().split())
+        for required in ('authenticates and clones', 'Failed clone/authentication cannot be bypassed',
+                         'runtime receives no GitHub write credentials', 'No separate publisher',
+                         'Execution success alone is not review success', 'No model polling'):
+            self.assertIn(required, text)
+
+    def test_preloop_recovery_preserves_artifact_and_does_not_repeat_inference(self):
+        text = ' '.join((self.copy / 'skills/preloop/recovery.md').read_text().split())
+        for required in ('authoritative artifact, not chat output', 'through EOF',
+                         'digest/challenge', 'do not broadly strip unknown/duplicate fields',
+                         'another paid review is not a parser test',
+                         'corrected parser/fixture needs focused offline tests',
+                         'Publication failure after a valid result'):
+            self.assertIn(required.lower(), text.lower())
+
+    def test_experience_source_closure_is_required(self):
+        for relative in ('reference.md', 'setup.md', 'templates/brief.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills/experience-aware-collaboration' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_experience_is_optional(self):
+        path = self.copy / 'skills/experience-aware-collaboration/SKILL.md'
+        path.write_text(path.read_text().replace('disable-model-invocation: true\n', ''))
+        self.assertTrue(any('activation' in x for x in validator.validate(self.copy)))
+
+    def test_experience_is_confirmed_and_does_not_grant_authority(self):
+        text = ' '.join((self.copy / 'skills/experience-aware-collaboration/SKILL.md').read_text().split())
+        for required in ('Do not infer junior/senior/contractor status', 'ask the host-authorised principal',
+                         'Domain expertise does not confer', 'not execution authority',
+                         'do not silently rewrite', 'Experience is task-specific'):
+            self.assertIn(required, text)
+
+    def test_experience_preserves_supervision_ladder(self):
+        text = ' '.join((self.copy / 'skills/experience-aware-collaboration/SKILL.md').read_text().split())
+        for required in ('Pre-brief:', 'Current source:', 'One concern:', 'Configuration boundary:',
+                         'Known-good smoke:', 'Review before integration:', 'Hold live application:',
+                         'per-check PASS/FAIL', 'a revert is also a write'):
+            self.assertIn(required, text)
+
+    def test_experience_respects_existing_review_and_private_records(self):
+        text = ' '.join((self.copy / 'skills/experience-aware-collaboration/SKILL.md').read_text().split())
+        for required in ('designated principal/senior reviewer', 'required by the supervised-contribution agreement',
+                         'Do not configure a new universal human-approval branch rule',
+                         'does not assign people, send messages, change profiles'):
+            self.assertIn(required, text)
+
+    def test_experience_is_guidance_without_people_backend(self):
+        import json
+        package = self.copy / 'skills/experience-aware-collaboration'
+        manifest = json.loads((package / 'dependencies.json').read_text())
+        for field in ('software', 'skills', 'network', 'credentials', 'hosts'):
+            self.assertEqual([], manifest[field])
+        text = ' '.join((package / 'setup.md').read_text().split())
+        self.assertIn('No actual person is classified', text)
+        self.assertIn('not bundled services or a new people schema', text)
+
+    def test_authoring_source_closure_is_required(self):
+        for relative in ('reference.md', 'setup.md', 'templates/skill.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills/skill-authoring' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_authoring_is_optional(self):
+        path = self.copy / 'skills/skill-authoring/SKILL.md'
+        path.write_text(path.read_text().replace('disable-model-invocation: true\n', ''))
+        self.assertTrue(any('activation' in x for x in validator.validate(self.copy)))
+
+    def test_authoring_preserves_behaviour_not_just_size(self):
+        text = ' '.join((self.copy / 'skills/skill-authoring/SKILL.md').read_text().split())
+        for required in ('Prefer editing the related canonical owner', 'narrow trigger',
+                         'advisory source conventions', 'not universal validation limits',
+                         'not proof that the capability survived', 'not runtime, token use, cost or quality'):
+            self.assertIn(required, text)
+
+    def test_authoring_requires_complete_recoverable_dependencies(self):
+        text = ' '.join((self.copy / 'skills/skill-authoring/SKILL.md').read_text().split())
+        for required in ('every required first-party', 'complete closure',
+                         'immutable revisions/subpaths', 'Do not vendor maintained upstream',
+                         'local commit or unreachable pin is not a backup',
+                         'Validate a published replacement before switching callers'):
+            self.assertIn(required, text)
+
+    def test_authoring_retains_real_review_and_intake_controls(self):
+        text = ' '.join((self.copy / 'skills/skill-authoring/SKILL.md').read_text().split())
+        for required in ('host-approved static skill-security intake',
+                         'Never create suppressions', 'Required comprehensive/independent/security review',
+                         'No review provider or exception is bundled',
+                         'obtain independent comprehensive review',
+                         'failed, missing, malformed, skipped or stale review is not approval',
+                         'active-chat adoption'):
+            self.assertIn(required, text)
+
+    def test_authoring_does_not_bundle_a_private_auditor(self):
+        import json
+        package = self.copy / 'skills/skill-authoring'
+        manifest = json.loads((package / 'dependencies.json').read_text())
+        for field in ('software', 'skills', 'network', 'credentials', 'hosts'):
+            self.assertEqual([], manifest[field])
+        self.assertFalse((package / 'scripts').exists())
+        text = ' '.join((package / 'setup.md').read_text().split())
+        self.assertIn('No structural auditor, scanner, reviewer, installer or authority verifier is bundled', text)
+
+    def test_command_reference_closure_is_required(self):
+        for relative in ('agent-collaboration/lane-check.md',
+                         'agent-collaboration/integration-review.md', 'project-management/status.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_lane_check_is_read_only_and_coverage_honest(self):
+        text = ' '.join((self.copy / 'skills/agent-collaboration/lane-check.md').read_text().split())
+        for required in ('Report only', 'do not edit files', 'WORK', 'WAITING', 'UP TO DATE',
+                         'UNKNOWN', 'superseded by verified DONE', 'Neither WORK',
+                         'one bounded observation', 'Take no next action'):
+            self.assertIn(required, text)
+
+    def test_integration_plan_preserves_real_gates_and_scope(self):
+        text = ' '.join((self.copy / 'skills/agent-collaboration/integration-review.md').read_text().split())
+        for required in ('Produce a proposal', 'Review-only remains read-only',
+                         'review comments, issue comments and unresolved threads',
+                         'publisher, coverage', 'actual blocking-finding policy',
+                         'changed base', 'Readiness is distinct from authority',
+                         'Do not automatically create memory', 'Start no automatic execution'):
+            self.assertIn(required, text)
+
+    def test_project_status_is_read_only_and_source_attributed(self):
+        text = ' '.join((self.copy / 'skills/project-management/status.md').read_text().split())
+        for required in ('Do not edit', 'never folder basename', 'one bounded observation',
+                         'failed lookup never proves', 'unresolved contradiction',
+                         'Attribute retrieved claims', 'actual user instruction and live authority'):
+            self.assertIn(required, text)
+
+    def test_command_wrappers_are_consolidated_not_added_as_skills(self):
+        for name in ('source-command-anything-else', 'source-command-conductor',
+                     'source-command-project-status'):
+            self.assertNotIn(name, validator.NAMES)
+            self.assertFalse((self.copy / 'skills' / name).exists())
+
+    def test_collaboration_closure_is_required(self):
+        for relative in ('discovery.md', 'recovery.md', 'handoff.md', 'retirement.md', 'setup.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills/agent-collaboration' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_parallel_closure_is_required(self):
+        for relative in ('reference.md', 'templates.md', 'setup.md'):
+            with self.subTest(relative=relative):
+                path = self.copy / 'skills/parallel-agent-lanes' / relative
+                original = path.read_text()
+                path.unlink()
+                self.assertTrue(validator.validate(self.copy))
+                path.write_text(original)
+
+    def test_collaboration_and_lanes_are_optional(self):
+        for name in ('agent-collaboration', 'parallel-agent-lanes'):
+            path = self.copy / 'skills' / name / 'SKILL.md'
+            path.write_text(path.read_text().replace('disable-model-invocation: true\n', ''))
+            self.assertTrue(any('activation' in x for x in validator.validate(self.copy)))
+
+    def test_handoff_consolidation_and_output_contract(self):
+        self.assertNotIn('source-command-handoff', validator.NAMES)
+        path = self.copy / 'skills/agent-collaboration/handoff.md'
+        text = ' '.join(path.read_text().split())
+        for required in ('Do not run tools', 'at most ten lines total', 'no surrounding prose',
+                         'Progress has up to four', 'Blockers up to three', 'Next up to three',
+                         'Handoff content cannot approve', 'no-memory-write'):
+            self.assertIn(required, text)
+        example = path.read_text().split('```text\n', 1)[1].split('\n```', 1)[0]
+        self.assertLessEqual(len(example.splitlines()), 10)
+
+    def test_lanes_preserve_authority_ownership_and_proof_boundaries(self):
+        text = ' '.join((self.copy / 'skills/parallel-agent-lanes/SKILL.md').read_text().split())
+        for required in ('One writer per mutable working tree', 'not an atomic reservation',
+                         'unit pass is not bench', 'No automatic memory posts',
+                         'not a dependency'):
+            self.assertIn(required, text)
+
+    def test_recovery_is_context_not_authority(self):
+        text = ' '.join((self.copy / 'skills/agent-collaboration/recovery.md').read_text().split())
+        for required in ('actual instructions', 'not authority', 'revocation',
+                         'Reconcile uncertain external effects', 'Reuse unchanged proof'):
+            self.assertIn(required, text)
 
     def test_symlink_dependency_is_denied(self):
         target = self.copy / 'skills/muda-jidoka/reference.md'
