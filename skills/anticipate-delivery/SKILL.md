@@ -42,6 +42,40 @@ claiming a speedup: a cache hit or larger cache can still make CI slower. Cache
 useful inputs, not everything indiscriminately. If nothing is reusable, document
 that concrete exception rather than inventing a cache or skipping the design.
 
+When repeated toolchain setup dominates slow CI, prefer an approved, versioned
+prebuilt toolchain image over reinstalling tools or repacking whole SDK trees
+on every run. Pin consumption to a verified immutable digest. Build images for
+intentional toolchain changes, not each application commit. On self-hosted
+runners reuse persistent local Docker layers; keep mutable project dependency
+and task-output caches separate, verified and job-private.
+
+Publish trusted images only from reviewed, accepted source through the approved
+publisher with least-privilege permissions. Use a minimal allowlisted context;
+exclude application source, private assets/dependencies, credentials and runtime
+data from image contexts and layers. Retain toolchain version/checksum checks,
+provenance, invalidation and a known-source cold recovery path.
+
+Choose the registry and image visibility deliberately. Check the selected
+account's repository limits and available credential scopes before designing
+publication. A generic image containing only public build tools can be public
+when the user explicitly selects that visibility; do not require a paid private
+repository for an approved public toolchain. Public pulls may need no credential;
+keep publishing credentials narrowly scoped and separate from consumption.
+
+Public image layers can be copied permanently. Before publishing, inspect the
+complete allowlisted context, image history and installed inventory: application
+source, private dependencies, media and credentials must be absent from every
+layer, not just deleted in a later layer. Keep project caches separate and
+private. If visibility, registry or credential scope changes, reconcile existing
+approval with the exact resulting scope before acting. A blocked private plan
+does not authorise a public fallback, billing change or broader token.
+
+Include image build, pull and unpack, cache capture and restore, cleanup and
+retained storage in the comparison. Report one-time image production separately
+from recurring cold/warm job totals. Images do not fix queue contention and
+do not inherently save time; choose this route from measured costs, not from
+a green build, layer hit or longer timeout.
+
 Preserve required tests, review, genuine current-source CI, checksum/lockfile
 validation, privacy, runner capacity and security controls. Do not gain speed by
 skipping gates, extending timeouts or changing executors without approval. Use
