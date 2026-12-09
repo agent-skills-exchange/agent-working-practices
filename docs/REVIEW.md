@@ -292,7 +292,37 @@ Karma-feedback scores23 with three MEDIUM findings, reviewed as follows:
 These are reviewed findings, not scanner suppressions or proof that arbitrary
 future edits are safe. Recheck affected evidence when relevant source changes.
 
-## Remaining boundaries
+## Two optional workflow additions
+
+Local source/privacy SELF-review, not independent specialist approval:
+`saved-workflows` is original instruction-only synthesis, not copied Workpiece
+code. Its source notes distinguish the examined overview/chapter portions from
+a complete upstream ingestion. `guarded-tool-workflows` includes its original
+first-party file helper unchanged, with the original 26 tests moved alongside
+it and only their import path adapted. No private policy, account or source
+history is bundled. Both require explicit invocation and remain outside core.
+
+Managed SkillSpector 2.13.9 completed isolated scans of the complete skill
+directories with no suppressions. Saved workflows scored0/issues0, recommendation
+`passed-static-checks`. Guarded workflows scored31/four MEDIUM findings,
+recommendation `needs-review`, not scan-clean. Local dispositions:
+
+| Finding | Source-grounded disposition |
+| --- | --- |
+| No tool scope; file read/write/shell capabilities inferred | This is not an MCP server. Do not invent a `permissions` field or preapprove tools with `allowed-tools` to silence the finding. The helper has no shell/network/write calls; synthetic tests create temporary files. Setup and the feature-specific manifest distinguish guidance, comparison and test effects. Host permission enforcement remains external. |
+| “loop indefinitely” | The actual helper comment says a growing writer **cannot** extend the loop indefinitely. The comparison decreases a counter bounded by the inspected size and uses at most one EOF-probe byte per file. The growth regression tests this bound. Large fixed files can still take time; host resource/runtime containment remains required. |
+| `module_from_spec` in bundled tests | The test constructs one constant sibling helper path from its own file, not input, a plan or a remote module. The package source must be inspected before tests run. This does not isolate a compromised executor or tampered package. |
+| `exec_module` in bundled tests | Same fixed local test-loader boundary; no arbitrary module selection is exposed. Bytecode generation is disabled around the import. The helper itself has no dynamic import. |
+
+The scanner marked the first two source locations unverified; these dispositions
+use the actual inspected source rather than treating those locations as valid.
+Including the standalone tests makes their executable surface visible to intake.
+No baseline, suppression, detector edit or runtime relaxation was introduced.
+The complete original findings remain review evidence. Required independent
+specialist review and actual CI/publication still gate integration and handover;
+these local dispositions do not waive them.
+
+## Existing package boundaries
 
 - The ledger helper is a local single-user tool, not an authority verifier,
   sandbox, tamper-proof log, multi-user store or hostile-host boundary.

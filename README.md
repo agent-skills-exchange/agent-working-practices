@@ -1,6 +1,6 @@
 # Agent working practices
 
-Nineteen optional [Agent Skills](https://agentskills.io/specification) for planning,
+Twenty-one optional [Agent Skills](https://agentskills.io/specification) for planning,
 evidence, improvement, feedback and considerate shared work. This is development
 source, not an installed policy pack.
 
@@ -9,6 +9,8 @@ Canonical source: [agent-skills-exchange/agent-working-practices](https://github
 | Skill | Use when |
 | --- | --- |
 | [Toyota Way Practices](skills/toyota-way-practices/SKILL.md) | Select the relevant practice without loading the whole collection. |
+| [saved-workflows](skills/saved-workflows/SKILL.md) | Design or review a recurring job's saved plan, typed unknowns, idempotency and write gates; guidance only, not a scheduler. |
+| [guarded-tool-workflows](skills/guarded-tool-workflows/SKILL.md) | Run an already-decided read-only file-pair inspection/comparison with explicit receipt guards; optional Linux/Python helper. |
 | [working-patterns](skills/working-patterns/SKILL.md) | Apply Kaizen/Hansei to an observed problem or requested reflection. |
 | [respect-for-people](skills/respect-for-people/SKILL.md) | Protect attention, dignity and existing work. |
 | [kyosei](skills/kyosei/SKILL.md) | Coordinate shared resources without disrupting others. |
@@ -51,14 +53,18 @@ provided here.
 
 ## Dependencies and recovery
 
-All nineteen guidance features have no required external skill or executable
+All twenty-one guidance features have no required external skill or executable
 dependencies. Their Markdown reference files are included. Related skills are
 optional navigation, not prerequisites. Karma feedback additionally includes an
 optional Linux/Python ledger helper, its tests and private-recovery instructions.
+Guarded tool workflows separately includes an optional Linux/Python regular-file
+comparison helper and its standalone tests; it is not an arbitrary tool executor.
+Saved workflows contains design guidance, not a workflow engine. See
+[choosing between them](docs/WORKFLOW-SKILLS.md) before selecting either.
 No live feedback data is included or accessed by package tests. There are no
 runtime scripts to fetch from an author's laptop. Each skill's `dependencies.json` uses the existing
 Agent Skills Exchange dependency profile; its metadata points to that manifest.
-The root `dependencies.json` indexes the nineteen declarations and records validation
+The root `dependencies.json` indexes the twenty-one declarations and records validation
 tooling. It is not a second installer or resolver.
 
 Repository validation uses Linux, Python 3.11 or newer and its standard library

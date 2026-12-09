@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "features": ["guidance", "file-comparison"],
+  "platforms": [
+    {"id": "instruction-only", "os": "any", "distribution": "any",
+     "version": {"scheme": "none", "constraint": ""},
+     "architectures": ["any"], "applies_to": ["guidance"],
+     "support": {"status": "declared", "evidence": []}},
+    {"id": "linux-comparison", "os": "linux", "distribution": "any",
+     "version": {"scheme": "none", "constraint": ""},
+     "architectures": ["any"], "applies_to": ["file-comparison"],
+     "support": {"status": "declared", "evidence": []}}
+  ],
+  "software": [{
+    "id": "python3", "kind": "runtime",
+    "version": {"scheme": "pep440", "constraint": ">=3.11"},
+    "required": true, "applies_to": ["file-comparison"],
+    "platforms": ["linux-comparison"],
+    "installation": {"method": "preinstalled", "package": "python3",
+                     "source": "https://www.python.org/", "instructions": "setup.md"}
+  }, {
+    "id": "linux-procfs", "kind": "runtime",
+    "version": {"scheme": "none", "constraint": ""},
+    "required": true, "applies_to": ["file-comparison"],
+    "platforms": ["linux-comparison"],
+    "installation": {"method": "preinstalled", "package": "linux-procfs",
+                     "source": "https://docs.kernel.org/filesystems/proc.html",
+                     "instructions": "setup.md"}
+  }],
+  "hosts": [], "skills": [], "network": [], "credentials": [], "lockfiles": []
+}
