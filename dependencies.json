@@ -20,7 +20,9 @@
     "experience-aware-collaboration": {"manifest": "skills/experience-aware-collaboration/dependencies.json"},
     "github-pr-submission": {"manifest": "skills/github-pr-submission/dependencies.json"},
     "review": {"manifest": "skills/review/dependencies.json"},
-    "preloop": {"manifest": "skills/preloop/dependencies.json"}
+    "preloop": {"manifest": "skills/preloop/dependencies.json"},
+    "saved-workflows": {"manifest": "skills/saved-workflows/dependencies.json"},
+    "guarded-tool-workflows": {"manifest": "skills/guarded-tool-workflows/dependencies.json"}
   },
   "development": {
     "os": "linux",
