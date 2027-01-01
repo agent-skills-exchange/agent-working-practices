@@ -40,6 +40,10 @@ one bounded comparison. Do not bundle speculative recovery, tooling or
 architecture improvements into the candidate; retain necessary safety controls.
 A passing simulation or build is preparation, not proof of the requested effect.
 
+When a previously passing test regresses, preserve that baseline and isolate the
+actual changes before broadening the repair. The optional poka-yoke skill owns
+the regression-bisection procedure; do not invent a parallel diagnostic process.
+
 Before a consequential test, establish that the selected tool supports the
 exact operation and existing authentication/configuration route. A tool that
 successfully reads status is not thereby qualified to update or recover a

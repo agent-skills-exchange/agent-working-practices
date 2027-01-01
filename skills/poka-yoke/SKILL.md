@@ -97,6 +97,48 @@ scope, not proof of runtime enforcement or physical acceptance.
    realistic-use, recovery and duration results. A short happy-path run does not
    prove long-term reliability. Record final state and cleanup for live tests.
 
+## Regression bisection
+
+When a previously passing test fails after a change, compare the last pass and
+the first failure before adding fixes or redesigning the pipeline. This is a
+task-focused diagnostic, not permission to start a test matrix or repeat live
+operations. Use the existing project record and reuse unchanged valid evidence.
+
+1. Freeze the last passing baseline and failing candidate: source/artifact
+   identities, inputs, configuration, environment, process topology, resource
+   bounds and the same observable acceptance criterion. Keep the known-good
+   path recoverable; preserve the failed run and reconcile any side effects.
+2. List the actual differences, not just the intended feature. Include data,
+   adapters, process lifetime, framing, buffering, scheduling/backpressure,
+   credentials/routes and wrappers. A change called "live input only" may
+   actually change several of these. Do not blame the new input without evidence.
+3. Choose the smallest authorised comparison that separates plausible causes.
+   Keep everything else fixed. Where changes are separable, split the suspect
+   set and test a compatible subset; for a small set, change one factor at a time.
+   For example, feed a frozen known-good fixture through the new process path
+   before adding external live data. Prefer an isolated/local comparison when
+   it answers the question; Git commit bisection is only one possible method.
+4. Before each comparison state the one changed factor/subset, hypothesis,
+   expected distinguishing outcomes, failure phase and stop/cleanup conditions.
+   Record pass, fail, not started or inconclusive against the same criterion.
+   A failed preflight must prevent launch, not merely print an error. Preserve
+   safe phase/error evidence; do not hide every failure behind one generic exit.
+5. Narrow from measured results, not intuition. Binary search assumes a stable
+   reproducible boundary; interactions, incompatible subsets, flaky behaviour
+   or environment drift can invalidate it. Report that uncertainty and choose
+   one bounded discriminating comparison rather than declare a false culprit
+   or repeat runs until green. Do not rerun an unchanged baseline just for ritual.
+6. Once the smallest demonstrated cause is isolated, make the targeted fix,
+   retain a regression check that would fail before the fix, and verify the
+   originally requested integrated end state. A passing isolated component is
+   not full delivery; do not change acceptance criteria to manufacture a pass.
+
+Keep the baseline's safety, privacy and resource controls. Changing a limit or
+guard is a separate, explicitly authorised variable, never a shortcut to green.
+Comparisons retain actual scope, signing, review and CI requirements; consumed
+or irreversible operations cannot be replayed as "bisection". No automatic
+benchmarks, monitoring, new framework or unrelated testing starts here.
+
 ## Deployment, readiness and partial results
 
 Check a release verifier's assumptions against the existing runtime before a
