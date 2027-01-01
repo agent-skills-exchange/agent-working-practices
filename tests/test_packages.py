@@ -24,6 +24,21 @@ class Packages(unittest.TestCase):
     def test_clean_checkout(self):
         self.assertEqual([], validator.validate(self.copy))
 
+    def test_focus_guidance_limits_repairs_without_waiving_controls(self):
+        text = ' '.join((self.copy / 'skills/working-patterns/SKILL.md').read_text().split())
+        for required in (
+            'one explicit acceptance question',
+            'A passing simulation or build is preparation, not proof',
+            'successfully reads status is not thereby qualified to update or recover',
+            'A failed prerequisite does not authorise a new engineering project',
+            'reconciling uncertain effects before retrying',
+            'Do not respond by inventing another plan, framework, test matrix or helper',
+            'never waives required authority, security, privacy, independent review or release gates',
+            'starts no automatic monitoring or reflection',
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, text)
+
     def test_planning_required_reference_is_denied_when_missing(self):
         (self.copy / 'skills/project-management/references/requirements-and-scope.md').unlink()
         self.assertTrue(validator.validate(self.copy))
