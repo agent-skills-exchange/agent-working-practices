@@ -39,6 +39,28 @@ class Packages(unittest.TestCase):
             with self.subTest(required=required):
                 self.assertIn(required, text)
 
+    def test_regression_bisection_preserves_evidence_and_existing_controls(self):
+        text = ' '.join((self.copy / 'skills/poka-yoke/SKILL.md').read_text().split())
+        for required in (
+            'the same observable acceptance criterion',
+            'preserve the failed run and reconcile any side effects',
+            'A failed preflight must prevent launch',
+            'Record pass, fail, not started or inconclusive',
+            'interactions, incompatible subsets, flaky behaviour',
+            'not full delivery',
+            'Keep the baseline\'s safety, privacy and resource controls',
+            'consumed or irreversible operations cannot be replayed as "bisection"',
+            'No automatic benchmarks, monitoring, new framework or unrelated testing',
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, text)
+        for skill in ('muda-jidoka', 'working-patterns'):
+            with self.subTest(skill=skill):
+                caller = (self.copy / 'skills' / skill / 'SKILL.md').read_text()
+                self.assertIn('optional poka-yoke', caller)
+                self.assertIn('regression-bisection procedure', caller)
+                self.assertNotIn('## Regression bisection', caller)
+
     def test_planning_required_reference_is_denied_when_missing(self):
         (self.copy / 'skills/project-management/references/requirements-and-scope.md').unlink()
         self.assertTrue(validator.validate(self.copy))

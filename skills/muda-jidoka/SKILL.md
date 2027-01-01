@@ -23,6 +23,10 @@ dependent work safely. The host's evidence, security and release policy governs.
    side effects before replay. Stop only the unsafe/wrong work within authority;
    rollback needs a concrete reason and applicable permission.
 
+For a regression, compare the last pass with the first failure, including process
+and input-path changes. Use the optional poka-yoke regression-bisection procedure
+to choose a controlled comparison, not another unchanged launch.
+
 ## Keep verification tied to delivery
 
 Name the acceptance question each check answers. Use the smallest relevant
