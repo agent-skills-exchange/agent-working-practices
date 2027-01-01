@@ -33,10 +33,31 @@ blocked. Continue useful work within the agreed scope when available, without
 manufacturing tests, documents or housekeeping to show activity. Ask before a
 material redesign or scope expansion; do not make that detour the default.
 
+For an investigation, keep one explicit acceptance question: what observed
+failure must change, and what measurement would show that? Tie the next action
+to that question. Prefer one demonstrated cause, one justified correction and
+one bounded comparison. Do not bundle speculative recovery, tooling or
+architecture improvements into the candidate; retain necessary safety controls.
+A passing simulation or build is preparation, not proof of the requested effect.
+
+Before a consequential test, establish that the selected tool supports the
+exact operation and existing authentication/configuration route. A tool that
+successfully reads status is not thereby qualified to update or recover a
+device. Reuse an established route rather than creating a parallel one.
+
+A failed prerequisite does not authorise a new engineering project. Make only
+a bounded, necessary repair within the agreed scope, preserving failed evidence
+and reconciling uncertain effects before retrying. If repair needs a separate
+investigation, new mechanism, changed acceptance criteria or a material scope
+expansion, stop that branch and ask the user to choose before proceeding.
+
 When the user says work is getting sidetracked, stop expanding the side task,
-restate the requested result briefly and take the next concrete in-scope step.
-Check progress against that result, not process activity. Retaining focus never
-waives required authority, security, privacy, independent review or release gates.
+state briefly what actually changed and what remains unproved, then return to
+the acceptance question. Do not respond by inventing another plan, framework,
+test matrix or helper. Ask one concrete question if the next step would broaden
+the work. Check progress against the user's result, not process activity.
+Retaining focus never waives required authority, security, privacy, independent
+review or release gates, and starts no automatic monitoring or reflection.
 
 ## Kaizen: improve an observed problem
 
